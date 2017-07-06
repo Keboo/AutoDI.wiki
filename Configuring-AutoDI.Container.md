@@ -1,0 +1,115 @@
+The AutoDI container has several configurations that can be specified in the FodyWeavers.xml file. These can be used to further customize the behavior of the generated AutoDIContainer.
+
+By default the generated AutoDIContainer will return null for all requests unless the type is explicitly added. A type may be registered (mapped) with one or more type keys. Any dependency request that matches one of the keys will get back an instance of the registered type.
+
+The configurations below allow you to customize which types are registered and their corresponding keys.
+These are always evaluated in the following order:
+* Assembly directives 
+* Behaviors
+* Map directives
+* Type directives
+
+### Include assemblies
+By default AutoDI.Container will only scan the main assembly when finding types to registers (some behaviors may use keys from other assemblies, but only if the registered type is in the main assembly).
+To manually add other assemblies that should be scanned for types to register use the assembly directive.
+```XML
+<AutoDI.Behavior>
+  <assembly name="MyOtherAssembly" />
+<AutoDI.Behavior>
+```
+
+The `name` attribute is evaluated as a regular expression against the full name of the assembly.
+The following includes all assemblies that start with "MyCompanyName".
+```XML
+<AutoDI.Behavior>
+  <assembly name="^MyCompanyName" />
+<AutoDI.Behavior>
+```
+
+### Behaviors
+There are several built-in behaviors that the container may use when building up the list of types to register.
+Behaviors are always evaluated first, this allows the other, more detailed configurations below to override them.
+
+By default all behaviors on (Default).
+This means the following two configurations are equivalent.
+```XML
+<AutoDI.Container />
+<AutoDI.Container Behaviors="Default" />
+```
+
+If you specify the Behaviors attribute, it will disable all behaviors except the ones you specify. In addition, multiple behaviors can be specified as a comma separated list:
+```XML
+<AutoDI.Container Behaviors="SingleInterfaceImplementation,IncludeClasses" />
+```
+
+#### Behavior list
+
+* **Default** - All behaviors are turned on. This is the default setting.
+* **SingleInterfaceImplementation** - All classes that are the sole implementation of an interface are automatically registered with the interface as the key. 
+```C#
+public interface IService { ... }
+public class Service : IService { ... }
+```
+All dependencies of `IService` will be automatically resolved with a `Service` instance.
+* **IncludeClasses** - All classes are automatically registered with their own class type as the key. This allows for dependencies to be requested by their concrete type. Abstract classes are ignored.
+* **IncludeBaseClasses** - All classes are automatically registered with their base classes as keys as long as they are the sole derived classes, and the type is not abstract.
+* **IncludeDependentAutoDIAssemblies** - By default only the main assembly is scanned when selecting types to register. Enabling this behavior will also scan any referenced assembly that references AutoDI. This can be useful for shared class libraries.
+
+### Manual type mapping
+AutoDI container allows for manually specifying a type and its key by using the `map` directive. 
+
+A simple example of mapping an interface to its given implementation.
+```XML
+<AutoDI.Behavior>
+  <map from="MyNamespace.IService" to="MyNamespace.Service" />
+<AutoDI.Behavior>
+```
+
+The `from` and `to` attributes are evaluated as [regular expressions](https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference).
+
+The following example maps all of the types in the Services namespace with their corresponding interface 
+```XML
+<AutoDI.Behavior>
+  <map from="Interfaces\.I(.*)" to="Services\.$1" />
+<AutoDI.Behavior>
+```
+
+### Object Lifetime
+AutoDI.Container supports four different lifetimes for registered objects.
+* LazySingleton (Default) - A singleton instance. The object is not created until the first time it is requested.
+* Singleton - A singleton instance. The object is created when the container is instantiated.
+* WeakTransient - A single instance is created and returned. The container holds a weak reference to the instance and will return the same instance as long as it is alive; otherwise a new instance is created.
+* Transient - A new instance is created for each request.
+* None - Used to un-register a type that may have been previously registered.
+
+Unless otherwise specified all registered types have a lifetime of LazySingleton. This can be modified using the type directive. 
+
+For example, the following specifies that the Settings type should be registered as Transient.
+```XML
+<AutoDI.Behavior>
+  <type name="Settings" Create="Transient" />
+<AutoDI.Behavior>
+```
+
+The `name` attribute is evaluated as a [regular expression](https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference).
+The following changes the lifetime of all registered types to be WeakTransient.
+```XML
+<AutoDI.Behavior>
+  <type name=".*" Create="WeakTransient" />
+<AutoDI.Behavior>
+```
+
+You can also remove types that were previously registered by a behavior or map directive, buy simply setting the Create attribute to None.
+The following removes all types within the Exclude namespace.
+```XML
+<AutoDI.Behavior>
+  <type name="Exclude\..*" Create="None" />
+<AutoDI.Behavior>
+```
+
+### Modifying the container at run-time
+If further customisation is required you can get the generated container's map by using:
+```C#
+AutoDI.Container.ContainerMap map = AutoDI.Container.AutoDIContainer.GetMap();
+```
+This `ContainerMap` contains methods to retrieve the existing mappings as well as to inject your own.
