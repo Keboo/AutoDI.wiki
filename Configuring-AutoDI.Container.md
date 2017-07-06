@@ -113,3 +113,16 @@ If further customisation is required you can get the generated container's map b
 AutoDI.Container.ContainerMap map = AutoDI.Container.AutoDIContainer.GetMap();
 ```
 This `ContainerMap` contains methods to retrieve the existing mappings as well as to inject your own.
+
+
+### Manually injecting the container
+By default AutoDI.Container will attempt to find the entry method (ie. Main) and set itself as the AutoDI.DependencyResolver. 
+You can disable this behavior by adding the following:
+```XML
+<AutoDI.Behavior InjectContainer="false" />
+```
+You will then need to manually inject the container at any point you choose like this:
+```C#
+AutoDI.Container.AutoDIContainer.Inject();
+```
+Both of these methods optionally take in an [Assembly](https://msdn.microsoft.com/en-us/library/system.reflection.assembly.aspx) reference. This must be the assembly that contains the generated AutoDIContainer.
