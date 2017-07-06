@@ -74,6 +74,14 @@ The following example maps all of the types in the Services namespace with their
 </AutoDI.Behavior>
 ```
 
+For all of these mappings it will attempt to filter out any matches where it cannot find a type conversion between the key and the registered type. To disable this check you can specify the `force="true"` attribute. 
+```XML
+<AutoDI.Behavior>
+  <map from="Interfaces\.I(.*)" to="Services\.$1" force="true" />
+</AutoDI.Behavior>
+```
+
+
 ### Object Lifetime
 AutoDI.Container supports four different lifetimes for registered objects.
 * LazySingleton (Default) - A singleton instance. The object is not created until the first time it is requested.
