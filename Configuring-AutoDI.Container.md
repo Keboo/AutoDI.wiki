@@ -55,6 +55,7 @@ All dependencies of `IService` will be automatically resolved with a `Service` i
 * **IncludeBaseClasses** - All classes are automatically registered with their base classes as keys as long as they are the sole derived classes, and the type is not abstract.
 * **IncludeDependentAutoDIAssemblies** - By default only the main assembly is scanned when selecting types to register. Enabling this behavior will also scan any referenced assembly that references AutoDI. This can be useful for shared class libraries.
 
+
 ### Manual type mapping
 AutoDI container allows for manually specifying a type and its key by using the `map` directive. 
 
