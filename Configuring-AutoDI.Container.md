@@ -96,7 +96,7 @@ Unless otherwise specified all registered types have a lifetime of LazySingleton
 For example, the following specifies that the Settings type should be registered as Transient.
 ```XML
 <AutoDI.Behavior>
-  <type name="Settings" Create="Transient" />
+  <type name="Settings" Lifetime="Transient" />
 </AutoDI.Behavior>
 ```
 
@@ -104,15 +104,15 @@ The `name` attribute is evaluated as a [regular expression](https://docs.microso
 The following changes the lifetime of all registered types to be WeakTransient.
 ```XML
 <AutoDI.Behavior>
-  <type name=".*" Create="WeakTransient" />
+  <type name=".*" Lifetime="WeakTransient" />
 </AutoDI.Behavior>
 ```
 
-You can also remove types that were previously registered by a behavior or map directive, buy simply setting the Create attribute to None.
+You can also remove types that were previously registered by a behavior or map directive, buy simply setting the `Lifetime` attribute to None.
 The following removes all types within the Exclude namespace.
 ```XML
 <AutoDI.Behavior>
-  <type name="Exclude\..*" Create="None" />
+  <type name="Exclude\..*" Lifetime="None" />
 </AutoDI.Behavior>
 ```
 
