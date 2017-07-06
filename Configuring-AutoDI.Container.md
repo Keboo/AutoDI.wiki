@@ -34,12 +34,12 @@ By default all behaviors on (Default).
 This means the following two configurations are equivalent.
 ```XML
 <AutoDI.Container />
-<AutoDI.Container Behaviors="Default" />
+<AutoDI.Container behaviors="Default" />
 ```
 
-If you specify the Behaviors attribute, it will disable all behaviors except the ones you specify. In addition, multiple behaviors can be specified as a comma separated list:
+If you specify the `behaviors` attribute, it will disable all behaviors except the ones you specify. In addition, multiple behaviors can be specified as a comma separated list:
 ```XML
-<AutoDI.Container Behaviors="SingleInterfaceImplementation,IncludeClasses" />
+<AutoDI.Container behaviors="SingleInterfaceImplementation,IncludeClasses" />
 ```
 
 #### Behavior list
@@ -96,7 +96,7 @@ Unless otherwise specified all registered types have a lifetime of LazySingleton
 For example, the following specifies that the Settings type should be registered as Transient.
 ```XML
 <AutoDI.Behavior>
-  <type name="Settings" Lifetime="Transient" />
+  <type name="Settings" lifetime="Transient" />
 </AutoDI.Behavior>
 ```
 
@@ -104,15 +104,15 @@ The `name` attribute is evaluated as a [regular expression](https://docs.microso
 The following changes the lifetime of all registered types to be WeakTransient.
 ```XML
 <AutoDI.Behavior>
-  <type name=".*" Lifetime="WeakTransient" />
+  <type name=".*" lifetime="WeakTransient" />
 </AutoDI.Behavior>
 ```
 
-You can also remove types that were previously registered by a behavior or map directive, buy simply setting the `Lifetime` attribute to None.
+You can also remove types that were previously registered by a behavior or map directive, buy simply setting the `lifetime` attribute to None.
 The following removes all types within the Exclude namespace.
 ```XML
 <AutoDI.Behavior>
-  <type name="Exclude\..*" Lifetime="None" />
+  <type name="Exclude\..*" lifetime="None" />
 </AutoDI.Behavior>
 ```
 
