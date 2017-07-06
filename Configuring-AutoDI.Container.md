@@ -15,7 +15,7 @@ To manually add other assemblies that should be scanned for types to register us
 ```XML
 <AutoDI.Behavior>
   <assembly name="MyOtherAssembly" />
-<AutoDI.Behavior>
+</AutoDI.Behavior>
 ```
 
 The `name` attribute is evaluated as a regular expression against the full name of the assembly.
@@ -23,7 +23,7 @@ The following includes all assemblies that start with "MyCompanyName".
 ```XML
 <AutoDI.Behavior>
   <assembly name="^MyCompanyName" />
-<AutoDI.Behavior>
+</AutoDI.Behavior>
 ```
 
 ### Behaviors
@@ -62,7 +62,7 @@ A simple example of mapping an interface to its given implementation.
 ```XML
 <AutoDI.Behavior>
   <map from="MyNamespace.IService" to="MyNamespace.Service" />
-<AutoDI.Behavior>
+</AutoDI.Behavior>
 ```
 
 The `from` and `to` attributes are evaluated as [regular expressions](https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference).
@@ -71,7 +71,7 @@ The following example maps all of the types in the Services namespace with their
 ```XML
 <AutoDI.Behavior>
   <map from="Interfaces\.I(.*)" to="Services\.$1" />
-<AutoDI.Behavior>
+</AutoDI.Behavior>
 ```
 
 ### Object Lifetime
@@ -88,7 +88,7 @@ For example, the following specifies that the Settings type should be registered
 ```XML
 <AutoDI.Behavior>
   <type name="Settings" Create="Transient" />
-<AutoDI.Behavior>
+</AutoDI.Behavior>
 ```
 
 The `name` attribute is evaluated as a [regular expression](https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference).
@@ -96,7 +96,7 @@ The following changes the lifetime of all registered types to be WeakTransient.
 ```XML
 <AutoDI.Behavior>
   <type name=".*" Create="WeakTransient" />
-<AutoDI.Behavior>
+</AutoDI.Behavior>
 ```
 
 You can also remove types that were previously registered by a behavior or map directive, buy simply setting the Create attribute to None.
@@ -104,7 +104,7 @@ The following removes all types within the Exclude namespace.
 ```XML
 <AutoDI.Behavior>
   <type name="Exclude\..*" Create="None" />
-<AutoDI.Behavior>
+</AutoDI.Behavior>
 ```
 
 ### Modifying the container at run-time
