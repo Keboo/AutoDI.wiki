@@ -1,4 +1,4 @@
-You can either use AutoDI with your favorite dependency injection container, or you can let the AutoDI.Container generate a default container for you.
+You can either use AutoDI with your favorite dependency injection (DI) container, or you can let the AutoDI.Container generate a default container for you.
 
 ## AutoDI + AutoDI.Container
 *Use this one if you are not not planning on integrating with some other DI container.*
