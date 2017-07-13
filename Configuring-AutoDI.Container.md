@@ -117,12 +117,28 @@ The following removes all types within the Exclude namespace.
 ```
 
 ### Modifying the container at run-time
-If further customisation is required you can get the generated container's map by using:
+If run-time customisation is required you can directly manipulate the container's map.
+The simplest option is to declare a setup method like this:
+
+```C#
+[AutoDI.Container.SetupMethod]
+public static void InitializeContainer(AutoDI.Container.ContainerMap map)
+{
+    //Any needed run-time configuration here
+}
+```
+The setup method must meet the following criteria:
+- Must be static
+- Must be in the main module of the assembly
+- Must be public or internal
+- Must take in a `ContainerMap` as its only argument
+
+This method will be invoked when the container is created. This can occur before any of your code is run. If you need it to occur later manually injecting the container (see below).
+
+Alternatively you can directly get a reference to the generated container's map by doing the following.
 ```C#
 AutoDI.Container.ContainerMap map = AutoDI.Container.AutoDIContainer.GetMap();
 ```
-This `ContainerMap` contains methods to retrieve the existing mappings as well as to inject your own.
-
 
 ### Manually injecting the container
 By default AutoDI.Container will attempt to find the entry method (ie. Main) and set itself as the AutoDI.DependencyResolver. 
