@@ -140,6 +140,27 @@ Alternatively you can directly get a reference to the generated container's map 
 AutoDI.Container.ContainerMap map = AutoDI.Container.AutoDIContainer.GetMap();
 ```
 
+### Automatic resolution
+AutoDI.Container will automatically resolve dependencies of System.Lazy<T> and System.Func<T> provided that T has been registered. In these cases a new Lazy<T> or Func<T> instance is created that references the AutoDI.Container.Get<T>() method.
+
+Consider the following:
+```C#
+public interface IService { ... }
+public class Service : IService { ... }
+
+using AutoDI;
+
+public class Class
+{
+    public Class([Dependency] IService service = null,
+                 [Dependency] Lazy<IService> lazyService = null,
+                 [Dependency] Func<IService> funcService = null)
+    { 
+        //All parameter are resolved.
+    }
+}
+```
+
 ### Manually injecting the container
 By default AutoDI.Container will attempt to find the entry method (ie. Main) and set itself as the AutoDI.DependencyResolver. 
 You can disable this behavior by adding the following:
