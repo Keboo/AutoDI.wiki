@@ -1,5 +1,6 @@
 ## MSBuild output
 AutoDI and Fody both output a lot of diagnostic information on build. If you are not seeing this in the Output window try turning up the MSBuild output verbosity. I find setting the output level to Detailed to be sufficient. 
+In the output window search for "Fody/AutoDI:" to find the relevant messages.
 
 ## AutoDI output
 AutoDI supports additional configuration controlling how much debug output it produces. If you are trying to debug an issue with the container I suggest turning up the log level to `Verbose`.
