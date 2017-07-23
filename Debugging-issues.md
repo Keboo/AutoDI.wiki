@@ -15,3 +15,5 @@ The possible values are:
 
 This setting will have no affect on warnings or errors.
 
+## Fody seems to be grabbing the wrong weaver version
+This can occasionally happen, especially if you are compiling the weavers locally. In short Fody does not handle a project that has multiple versions of the same weaver. The simplest options is to remove other versions of the weaver from your nuget packages directory.
