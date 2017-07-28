@@ -1,3 +1,9 @@
+## 2.1.3 (and 2.1.2)
+- AutoDI.Container has been merged into AutoDI. You no longer need to deal with multiple nuget packages. Just add one and done. 
+- Property injection added. You can now apply the DependencyAttribute to properties to have them resolved.
+- internal SetupMethods are now properly invoked
+- IDependencyResolver added a non-generic Resolve method. There is also a AutoDI.BaseResolver class that you can derive from. It simply forwards the generic Resolve method to the non-generic.
+
 ## 2.1.1
 - Improved API for interacting with AutoDI.Container.ContainerMap. Including removing mapped types and keys.
 - Added a SetupMethodAttribute as an easy integration point for manipulating the generated container map.
