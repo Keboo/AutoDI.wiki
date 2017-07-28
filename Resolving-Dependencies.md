@@ -58,3 +58,9 @@ public class Service : IService { }
 ```
 
 In this case AutoDI will automatically inject code inside of the generated default constructor to resolve the property dependency. You will also notice in the examples that it is a private readonly property. Because AutoDI resolves dependencies inside of the object's constructor it can easily handle property injection, even when the properties are private or read only.
+
+If you want to resolve a dependency manually you can also do this by getting an instance of the resolver and invoking the `Resolve<TService>()` method.
+```C# 
+AutoDI.IDependencyResolver resolver = AutoDI.DependencyResolver.Get();
+IService service = resolver.Resolve<IService>();
+```
