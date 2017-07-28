@@ -1,16 +1,15 @@
 You can either use AutoDI with your favorite dependency injection (DI) container, or you can let the AutoDI.Container generate a default container for you.
 
-## AutoDI + AutoDI.Container
+## AutoDI + AutoDI Container
 *Use this one if you are not not planning on integrating with some other DI container.*
 
-1. Add the AutoDI.Container package your project. This will also include the AutoDI, AutoDI.Fody, and AutoDI.Container nuget packages.
+1. Add the AutoDI.Fody package your project. This will also include the AutoDI nuget package.
 2. Ensure there is a FodyWeavers.xml file at the root of your project (its Build Action should be None). For many project types it will be added for you, but for some you will need to manually add it.
-3. Add AutoDI and AutoDI.Container to the list of Weavers to run. A simple example file looks like this:
+3. Add AutoDI to the list of Weavers to run. A simple example file looks like this:
 ```XML
 <?xml version="1.0" encoding="utf-8" ?>
 <Weavers>
   <AutoDI />
-  <AutoDI.Container />
 </Weavers>
 ```
 4. Mark constructor parameters (these should also specify a default value of `null`) as dependencies so they automatically get resolved. 
@@ -26,7 +25,7 @@ public class MyExampleClass
     }
 }
 ```
-5. Done. The AutoDI.Container will be automatically generated for your at compile time, and will be used to resolve the dependencies.
+5. Done. AutoDI will now automatically generate a DI container for your at compile time, and will be used to resolve the dependencies.
 
 *For Xamarin.Android projects you will need to manually inject the container (see details below).*
 
@@ -41,10 +40,9 @@ public class MyExampleClass
 <?xml version="1.0" encoding="utf-8" ?>
 <Weavers>
   <AutoDI />
-  <AutoDI.Container />
 </Weavers>
 ```
-4. Create a custome resolver class that implementat `AutoDI.IDependencyResolver`. This class is responsible for delegating requests to your DI container of choice.
+4. Create a custom resolver class that implements `AutoDI.IDependencyResolver`. This class is responsible for delegating requests to your DI container of choice. The [Examples folder](https://github.com/Keboo/AutoDI/tree/master/Examples/AutoDI) has several examples using several popular DI containers.
 ```C#
 using AutoDI;
 public class MyResolver : IDependencyResolver
@@ -58,7 +56,7 @@ public class MyResolver : IDependencyResolver
 ``` 
 5. Set your resolver class as the dependency resolver for AutoDI to use.
 ```C#
-//Typically done at app start up.
+//Typically done at app startup.
 AutoDI.DependencyResolver.Set(new MyResolver());
 ```
 6. Mark constructor parameters (these should also specify a default value of `null`) as dependencies so they automatically get resolved. 
