@@ -1,6 +1,13 @@
-The AutoDI container has several configurations that can be specified in the FodyWeavers.xml file. These can be used to further customize the behavior of the generated AutoDIContainer.
+The generated AutoDI container has several configurations that can be specified in the FodyWeavers.xml file. These can be used to further customize the behavior of the generated container.
 
-By default the generated AutoDIContainer will return null for all requests unless the type is explicitly added. A type may be registered (mapped) with one or more type keys. Any dependency request that matches one of the keys will get back an instance of the registered type.
+By default the generated container will return null for all requests unless the type is mapped. A type may be registered (mapped) with one or more type keys. Any dependency request that matches one of the keys will get back an instance of the registered type.
+
+## Container generation
+If you want to use your own DI container, you can disable the generated AutoDI container by setting `GenerateContainer` to false (default is true):
+```xml
+<AutoDI GenerateContainer="false" />
+```
+
 
 The configurations below allow you to customize which types are registered and their corresponding keys.
 These are always evaluated in the following order:
@@ -33,13 +40,13 @@ Behaviors are always evaluated first, this allows the other, more detailed confi
 By default all behaviors on (Default).
 This means the following two configurations are equivalent.
 ```XML
-<AutoDI.Container />
-<AutoDI.Container behaviors="Default" />
+<AutoDI />
+<AutoDI Behaviors="Default" />
 ```
 
 If you specify the `behaviors` attribute, it will disable all behaviors except the ones you specify. In addition, multiple behaviors can be specified as a comma separated list:
 ```XML
-<AutoDI.Container behaviors="SingleInterfaceImplementation,IncludeClasses" />
+<AutoDI Behaviors="SingleInterfaceImplementation,IncludeClasses" />
 ```
 
 #### Behavior list
@@ -61,30 +68,30 @@ AutoDI container allows for manually specifying a type and its key by using the 
 
 A simple example of mapping an interface to its given implementation.
 ```XML
-<AutoDI.Behavior>
+<AutoDI>
   <map from="MyNamespace.IService" to="MyNamespace.Service" />
-</AutoDI.Behavior>
+</AutoDI>
 ```
 
 The `from` and `to` attributes are evaluated as [regular expressions](https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference).
 
 The following example maps all of the types in the Services namespace with their corresponding interface 
 ```XML
-<AutoDI.Behavior>
+<AutoDI>
   <map from="Interfaces\.I(.*)" to="Services\.$1" />
-</AutoDI.Behavior>
+</AutoDI>
 ```
 
 For all of these mappings it will attempt to filter out any matches where it cannot find a type conversion between the key and the registered type. To disable this check you can specify the `force="true"` attribute. 
 ```XML
-<AutoDI.Behavior>
+<AutoDI>
   <map from="Interfaces\.I(.*)" to="Services\.$1" force="true" />
-</AutoDI.Behavior>
+</AutoDI>
 ```
 
 
 ### Object Lifetime
-AutoDI.Container supports four different lifetimes for registered objects.
+The AutoDI container supports four different lifetimes for registered objects.
 * LazySingleton (Default) - A singleton instance. The object is not created until the first time it is requested.
 * Singleton - A singleton instance. The object is created when the container is instantiated.
 * WeakTransient - A single instance is created and returned. The container holds a weak reference to the instance and will return the same instance as long as it is alive; otherwise a new instance is created.
@@ -95,25 +102,25 @@ Unless otherwise specified all registered types have a lifetime of LazySingleton
 
 For example, the following specifies that the Settings type should be registered as Transient.
 ```XML
-<AutoDI.Behavior>
+<AutoDI>
   <type name="Settings" lifetime="Transient" />
-</AutoDI.Behavior>
+</AutoDI>
 ```
 
 The `name` attribute is evaluated as a [regular expression](https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference).
 The following changes the lifetime of all registered types to be WeakTransient.
 ```XML
-<AutoDI.Behavior>
+<AutoDI>
   <type name=".*" lifetime="WeakTransient" />
-</AutoDI.Behavior>
+</AutoDI>
 ```
 
 You can also remove types that were previously registered by a behavior or map directive, buy simply setting the `lifetime` attribute to None.
 The following removes all types within the Exclude namespace.
 ```XML
-<AutoDI.Behavior>
+<AutoDI>
   <type name="Exclude\..*" lifetime="None" />
-</AutoDI.Behavior>
+</AutoDI>
 ```
 
 ### Modifying the container at run-time
@@ -137,7 +144,7 @@ This method will be invoked when the container is created. This can occur before
 
 Alternatively you can directly get a reference to the generated container's map by doing the following.
 ```C#
-AutoDI.Container.ContainerMap map = AutoDI.Container.AutoDIContainer.GetMap();
+AutoDI.ContainerMap map = AutoDI.AutoDIContainer.GetMap();
 ```
 
 ### Automatic resolution
@@ -165,10 +172,10 @@ public class Class
 By default AutoDI.Container will attempt to find the entry method (ie. Main) and set itself as the AutoDI.DependencyResolver. 
 You can disable this behavior by adding the following:
 ```XML
-<AutoDI.Behavior InjectContainer="false" />
+<AutoDIInjectContainer="false" />
 ```
 You will then need to manually inject the container at any point you choose like this:
 ```C#
-AutoDI.Container.AutoDIContainer.Inject();
+AutoDI.AutoDIContainer.Inject();
 ```
 Both of these methods optionally take in an [Assembly](https://msdn.microsoft.com/en-us/library/system.reflection.assembly.aspx) reference. This must be the assembly that contains the generated AutoDIContainer.
