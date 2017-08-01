@@ -1,3 +1,7 @@
+## 2.1.4
+- Singletons are now created _after_ the setup method is invoked. This allows for singletons to resolve dependencies that are injected at run-time within the setup method.
+- [GitLink](https://github.com/GitTools/GitLink) should now be working.
+
 ## 2.1.3 (and 2.1.2)
 - AutoDI.Container has been merged into AutoDI. You no longer need to deal with multiple nuget packages. Just add one and done. 
 - Property injection added. You can now apply the DependencyAttribute to properties to have them resolved.
