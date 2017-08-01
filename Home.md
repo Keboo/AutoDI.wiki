@@ -8,4 +8,4 @@ Welcome to AutoDI.
 
 [How it works](https://github.com/Keboo/AutoDI/wiki/How-it-works) - For those wanting to understand the nuts and bolts of how AutoDI works.
 
-[Configurating AutoDI.Container](https://github.com/Keboo/AutoDI/wiki/Configuring-AutoDI.Container) - If you decided to use the AutoDI.Container as your dependency injection container be sure to read this for all of the configuration and features it provides.
+[Configurating AutoDI Container](https://github.com/Keboo/AutoDI/wiki/Configuring-AutoDI.Container) - If you decided to use the AutoDI as your dependency injection container be sure to read this for all of the configuration and features it provides.
