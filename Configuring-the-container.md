@@ -142,6 +142,8 @@ The setup method must meet the following criteria:
 
 This method will be invoked when the container is created. This can occur before any of your code is run. If you need it to occur later manually injecting the container (see below).
 
+_Note:_ Singletons will be instantiated _**after**_ the setup method. You can, however, still force them to be created by requesting them from the ContainerMap's `Get<T>()` method.
+
 Alternatively you can directly get a reference to the generated container's map by doing the following.
 ```C#
 AutoDI.ContainerMap map = AutoDI.AutoDIContainer.GetMap();
