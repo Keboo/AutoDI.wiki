@@ -1,6 +1,6 @@
 ## 2.1.4
 - Singletons are now created _after_ the setup method is invoked. This allows for singletons to resolve dependencies that are injected at run-time within the setup method.
-- ~~[GitLink](https://github.com/GitTools/GitLink) should now be working.~~ See #60
+- ~~[GitLink](https://github.com/GitTools/GitLink) should now be working.~~ See [#60](https://github.com/Keboo/AutoDI/issues/60)
 
 ## 2.1.3 (and 2.1.2)
 - AutoDI.Container has been merged into AutoDI. You no longer need to deal with multiple nuget packages. Just add one and done. 
