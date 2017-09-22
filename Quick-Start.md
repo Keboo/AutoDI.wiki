@@ -1,6 +1,7 @@
-You can either use AutoDI with your favorite dependency injection (DI) container, or you can let the AutoDI.Container generate a default container for you.
+You can either use AutoDI with optional constructor parameters or simply get ahold of the IServiceProvider and use it to resolve dependencies.
 
-## AutoDI using optional constructor arguments
+## AutoDI using optional constructor parameters
+In this setup all of the dependencies are resolved with the global application `IServiceProvider`.
 
 1. Add the AutoDI.Fody package your project. This will also include the AutoDI nuget package.
 2. Ensure there is a FodyWeavers.xml file at the root of your project (its Build Action should be None). For many project types it will be added for you, but for some you will need to manually add it.
@@ -40,7 +41,7 @@ public class MyExampleClass
   <AutoDI />
 </Weavers>
 ```
-4. Get the IServiceProvider.
+4. Get the IServiceProvider. At this point it is up to you how to best utilize it in your application.
 ```C#
 IServiceProvider provider = GlobalDI.GetService<IServiceProvider>(new object[0]);
 //Or from the entry assembly
