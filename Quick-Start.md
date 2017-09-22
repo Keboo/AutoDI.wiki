@@ -27,7 +27,7 @@ public class MyExampleClass
 ```
 5. Done. AutoDI will now automatically generate a DI container for your at compile time, and will be used to resolve the dependencies.
 
-*For Xamarin.Android projects you will need to manually inject the container (see details below).*
+*For Xamarin.Android projects you will need to manually inject the container.*
 
 
 ## AutoDI using IServiceProvider
