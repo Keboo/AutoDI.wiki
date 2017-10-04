@@ -1,37 +1,66 @@
-The generated AutoDI container has several configurations that can be specified in the FodyWeavers.xml file. These can be used to further customize the behavior of the generated container.
+There are two broad areas where you can configure AutoDI.
+1. At compile time using the FodyWeavers.xaml file
+2. At run time using the `[SetupMethodAttribute]`
 
-By default the generated container will return null for all requests unless the type is mapped. A type may be registered (mapped) with one or more type keys. Any dependency request that matches one of the keys will get back an instance of the registered type.
+## Compile time configuration
+The following configurations are all specified within the AutoDI node in the FodyWeavers.xml file. All of the node names and attributes are case insensitive. These configurations are processed in order, so if there are rules that match the same type, the last one wins.
 
-## Container generation
-If you want to use your own DI container, you can disable the generated AutoDI container by setting `GenerateContainer` to false (default is true):
+### Generate Registrations
+Default: True
 ```xml
-<AutoDI GenerateContainer="false" />
+<AutoDI GenerateRegistrations="false" />
+```
+When this is true, AutoDI will construct a mapping of all types and build up all of the dependency registrations. These registrations are added at run time when AutoDI is initialized.
+
+### Included assemblies
+Default: _none_
+```xml
+<AutoDI>
+  <Assembly Name="MyCompany.*" />
+</AutoDI>
+```
+AutoDI will always scan the assembly being processed by the Fody weaver (ie. the assembly with the AutoDI.Fody nuget package installed) when building up the list of types to register. If there are additional dependent assemblies that AutoDI should also include you can specify them with an `<assembly />` node inside of the AutoDI node. The `Name` attribute is a regular expression that is used to match on the assembly's full name.
+
+### Custom mapping
+Default: _none_
+```xml
+<AutoDI>
+  <Map From="Interfaces\.I(.*)" To="Services\.$1" Force="False" />
+</AutoDI>
+```
+If you need to configure a specific mapping between types you can specify it with a `<map />` node. The `From` attribute is processed as a regular expression and is used to find all types that match (using the type's full name). The `To` attribute the performs a regular expression replacement to find the desired target type. If this target type is found a registration is generated.
+AutoDI will also verify that the target type (specified in the `To` attribute) can be cast to the service type (specified in the `From` attribute). If the service type is not in the target type's hierarchy it will ignore the mapping. You can disable this check by setting the `Force` attribute to true (default is false).
+
+### Object lifetime
+Default: _none_
+```xml
+<AutoDI>
+  <Type Name="Namespace\..+Service" Lifetime="Transient" />
+</AutoDI>
+```
+Unless otherwise specified, the generated registrations by AutoDI have a lifetime of LazySingleton (see below). You can change the lifetime used for generated registration with a `<type />` node. The `Name` attribute is processed as a regular expression. All generated registrations whose target type's full name matches this pattern will use the specified lifetime.
+
+AutoDI supports the following lifetimes:
+* LazySingleton (Default) - A singleton instance. The object is not created until the first time it is requested.
+* Singleton - A singleton instance. The object is created when AutoDI is instantiated.
+* Scoped - A unique lazy singleton instances is created in each service scope.
+* WeakTransient - A single instance is created and returned. The container holds a weak reference to the instance and will return the same instance as long as it is alive; otherwise a new instance is created.
+* Transient - A new instance is created for each request.
+* None - Used to un-register a type that may have been previously registered. 
+
+You can also remove types that were previously mapped by simply setting the `Lifetime` attribute to None.
+The following removes all types within the Exclude namespace.
+```XML
+<AutoDI>
+  <type name="Exclude\..*" lifetime="None" />
+</AutoDI>
 ```
 
+# TODO
 
-The configurations below allow you to customize which types are registered and their corresponding keys.
-These are always evaluated in the following order:
-* Assembly directives 
 * Behaviors
 * Map directives
 * Type directives
-
-### Include assemblies
-By default AutoDI.Container will only scan the main assembly when finding types to registers (some behaviors may use keys from other assemblies, but only if the registered type is in the main assembly).
-To manually add other assemblies that should be scanned for types to register use the assembly directive.
-```XML
-<AutoDI.Behavior>
-  <assembly name="MyOtherAssembly" />
-</AutoDI.Behavior>
-```
-
-The `name` attribute is evaluated as a regular expression against the full name of the assembly.
-The following includes all assemblies that start with "MyCompanyName".
-```XML
-<AutoDI.Behavior>
-  <assembly name="^MyCompanyName" />
-</AutoDI.Behavior>
-```
 
 ### Behaviors
 There are several built-in behaviors that the container may use when building up the list of types to register.
@@ -62,66 +91,6 @@ All dependencies of `IService` will be automatically resolved with a `Service` i
 * **IncludeBaseClasses** - All classes are automatically registered with their base classes as keys as long as they are the sole derived classes, and the type is not abstract.
 * **IncludeDependentAutoDIAssemblies** - By default only the main assembly is scanned when selecting types to register. Enabling this behavior will also scan any referenced assembly that references AutoDI. This can be useful for shared class libraries.
 
-
-### Manual type mapping
-AutoDI container allows for manually specifying a type and its key by using the `map` directive. 
-
-A simple example of mapping an interface to its given implementation.
-```XML
-<AutoDI>
-  <map from="MyNamespace.IService" to="MyNamespace.Service" />
-</AutoDI>
-```
-
-The `from` and `to` attributes are evaluated as [regular expressions](https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference).
-
-The following example maps all of the types in the Services namespace with their corresponding interface 
-```XML
-<AutoDI>
-  <map from="Interfaces\.I(.*)" to="Services\.$1" />
-</AutoDI>
-```
-
-For all of these mappings it will attempt to filter out any matches where it cannot find a type conversion between the key and the registered type. To disable this check you can specify the `force="true"` attribute. 
-```XML
-<AutoDI>
-  <map from="Interfaces\.I(.*)" to="Services\.$1" force="true" />
-</AutoDI>
-```
-
-
-### Object Lifetime
-The AutoDI container supports four different lifetimes for registered objects.
-* LazySingleton (Default) - A singleton instance. The object is not created until the first time it is requested.
-* Singleton - A singleton instance. The object is created when the container is instantiated.
-* WeakTransient - A single instance is created and returned. The container holds a weak reference to the instance and will return the same instance as long as it is alive; otherwise a new instance is created.
-* Transient - A new instance is created for each request.
-* None - Used to un-register a type that may have been previously registered.
-
-Unless otherwise specified all registered types have a lifetime of LazySingleton. This can be modified using the type directive. 
-
-For example, the following specifies that the Settings type should be registered as Transient.
-```XML
-<AutoDI>
-  <type name="Settings" lifetime="Transient" />
-</AutoDI>
-```
-
-The `name` attribute is evaluated as a [regular expression](https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-language-quick-reference).
-The following changes the lifetime of all registered types to be WeakTransient.
-```XML
-<AutoDI>
-  <type name=".*" lifetime="WeakTransient" />
-</AutoDI>
-```
-
-You can also remove types that were previously registered by a behavior or map directive, buy simply setting the `lifetime` attribute to None.
-The following removes all types within the Exclude namespace.
-```XML
-<AutoDI>
-  <type name="Exclude\..*" lifetime="None" />
-</AutoDI>
-```
 
 ### Modifying the container at run-time
 If run-time customisation is required you can directly manipulate the container's map.
