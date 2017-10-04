@@ -1,4 +1,18 @@
+AutoDI performs two main functions.
+1. It provides a DI framework that can be leveraged in any C# application. Because it is built on  Microsoft.Extensions.DependencyInjection.Abstractions, the IServiceProvider abstraction is used to resolve dependencies. It is similar in design with the dependency injection in ASP.NET Core. AutoDI comes with its own backing dependency injection framework that is used by default. However, if you would prefer to use another DI framework you can easily swap it out.
+2. At **compile time** it generates the registrations for the DI container. Many DI frameworks offer convention based approaches to building up service registrations within the DI container, this typically involves reflecting on an assembly at run-time to inspect its types and build up the appropriate registrations. Because the types in your assembly are nearly always known at compile time, AutoDI builds up the registrations at compile time, and then merely executes them at run-time. 
+
+## Dependency Injection Framework
+
+## Container Registrations / Dependency Resolution
+
+
 AutoDI uses [Fody](https://github.com/Fody/Fody) to perform IL weaving, on your assembly, post-compile. 
+
+
+
+ 
+
 
 Consider a simple constructor like this:
 ```C#
