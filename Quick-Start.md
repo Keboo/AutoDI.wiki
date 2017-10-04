@@ -3,8 +3,8 @@ You can either use AutoDI with optional constructor parameters or simply get aho
 ## AutoDI using optional constructor parameters
 In this setup all of the dependencies are resolved with the global application `IServiceProvider`.
 
-1. Add the AutoDI.Fody package your project. This will also include the AutoDI nuget package.
-2. Ensure there is a FodyWeavers.xml file at the root of your project (its Build Action should be None). For many project types it will be added for you, but for some you will need to manually add it.
+1. Add the AutoDI.Fody package your project. `PM> Install-Package Portable.Licensing`
+2. Ensure there is a FodyWeavers.xml file at the root of your project (its Build Action should be None). For many project types it will be added for you, but for some you will need to manually add this file.
 3. Add AutoDI to the list of Weavers to run. A simple example file looks like this:
 ```XML
 <?xml version="1.0" encoding="utf-8" ?>
@@ -32,8 +32,8 @@ public class MyExampleClass
 
 ## AutoDI using IServiceProvider
 
-1. Add the AutoDI.Fody nuget package to your project. This will also include the AutoDI nuget package.
-2. Ensure there is a FodyWeavers.xml file at the root of your project (its Build Action should be None). For many project types it will be added for you, but for some you will need to manually add it.
+1. Add the AutoDI.Fody nuget package to your project. `PM> Install-Package Portable.Licensing`
+2. Ensure there is a FodyWeavers.xml file at the root of your project (its Build Action should be None). For many project types it will be added for you, but for some you will need to manually add this file.
 3. Add AutoDI to the list of Weavers to run. A simple example file looks like this:
 ```XML
 <?xml version="1.0" encoding="utf-8" ?>
@@ -41,13 +41,14 @@ public class MyExampleClass
   <AutoDI />
 </Weavers>
 ```
-4. Get the IServiceProvider. At this point it is up to you how to best utilize it in your application.
+4. Get an IServiceProvider instance. At this point it is up to you how to best utilize it in your application.
 ```C#
+//The GlobalDI service provider is set when AutoDI is initialized
 IServiceProvider provider = GlobalDI.GetService<IServiceProvider>(new object[0]);
 //Or from the entry assembly
 IServiceProvider provider = DI.GetGlobalServiceProvider(GetType().Assembly);
 ```
 5. Use the IServiceProvider to resolve your dependencies.
 ```C#
-MyThing thing = provider.GetService<MyThing>();
+IService service = provider.GetService<IService>();
 ```
