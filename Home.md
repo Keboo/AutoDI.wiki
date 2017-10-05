@@ -4,6 +4,4 @@ Welcome to AutoDI.
 
 [Configuration](https://github.com/Keboo/AutoDI/wiki/Configuration) - All of the available configuration to customize behavior.
 
-[Resolving Dependencies](https://github.com/Keboo/AutoDI/wiki/Resolving-Dependencies) - Learn how AutoDI resolve dependencies and how it fits into your code.
-
 [Release Notes](https://github.com/Keboo/AutoDI/wiki/Release-Notes) - For the latest updates and features.
