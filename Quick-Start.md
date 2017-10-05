@@ -2,7 +2,7 @@ You can either use AutoDI with optional constructor parameters or simply get aho
 
 ## AutoDI using IServiceProvider
 
-1. Add the AutoDI.Fody nuget package to your project. `PM> Install-Package Portable.Licensing`
+1. Add the AutoDI.Fody nuget package to your project. `PM> Install-Package AutoDI.Fody`
 2. Ensure there is a FodyWeavers.xml file at the root of your project (its Build Action should be None). For many project types it will be added for you, but for some you will need to manually add this file.
 3. Add AutoDI to the list of Weavers to run. A simple example file looks like this:
 ```XML
@@ -26,7 +26,7 @@ IService service = provider.GetService<IService>();
 ## AutoDI using optional constructor parameters
 In this setup all of the dependencies are resolved with the global application `IServiceProvider`.
 
-1. Add the AutoDI.Fody package your project. `PM> Install-Package Portable.Licensing`
+1. Add the AutoDI.Fody package your project. `PM> Install-Package AutoDI.Fody`
 2. Ensure there is a FodyWeavers.xml file at the root of your project (its Build Action should be None). For many project types it will be added for you, but for some you will need to manually add this file.
 3. Add AutoDI to the list of Weavers to run. A simple example file looks like this:
 ```XML
