@@ -40,6 +40,10 @@ In this setup all of the dependencies are resolved with the global application `
 using AutoDI;
 public class MyExampleClass
 {
+    //This will automatically be populated when the constructor is invoked.
+    [Dependency]
+    private IOtherService OtherService { get; }
+
     public MyExampleClass([Dependency]IService service = null)
     {
         //Use service however you want. It will automatically be injected for you.
@@ -50,3 +54,24 @@ public class MyExampleClass
 ```
 5. Done. AutoDI will now automatically generate a DI container for your at compile time, and will be used to resolve the dependencies.
 
+### How it works
+AutoDI injects code at the beginning of the constructor to automatically resolve any dependencies marked with the `AutoDI.DependencyAttribute`. Consider the code above, AutoDI injects code similar to the following into the constructor.
+```C#
+using AutoDI;
+public class MyExampleClass
+{
+    //This will automatically be populated when the constructor is invoked.
+    [Dependency]
+    private IOtherService OtherService { get; }
+
+    public MyExampleClass([Dependency]IService service = null)
+    {
+        if (service == null) serivce = GlobalDI.GetService<IService>(new object[0]);
+        if (OtherService == null) OtherService = GlobalDI.GetService<IOtherService>(new object[0]);
+
+        if (service == null) throw new ArgumentNullException(nameof(service));
+    }
+}
+```
+
+The dependencies are resolved _prior_ to the base constructor being invoked. This means that you can then pass the values into the base constructor.
