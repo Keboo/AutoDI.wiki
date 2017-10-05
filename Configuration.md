@@ -126,6 +126,27 @@ public static void Initialize(AutoDI.IApplicationBuilder application)
 ```
 
 ### Container configuration
-AutoDI's container is exposed through the `AutoDI.IContainer` interface. Using the `IApplicationBuilder.Con
+AutoDI's container is exposed through the `AutoDI.IContainer` interface. Using the `IApplicationBuilder.ConfigureContainer<AutoDI.IContainer>` method. You can use this method to make container specific calls.
+```C#
+[AutoDI.SetupMethod]
+public static void Initialize(AutoDI.IApplicationBuilder application)
+{
+    application.ConfigureContainer<AutoDI.IContainer>(container => {
+        //Manipulate the container
+    });
+}
+```
 
-### Third party container configuration
+If you are using a different dependency injection framework you can make a similar call to interact directly with that framework's container. The following is an example using StructureMap as the backing dependency injection framework.
+```C#
+[AutoDI.SetupMethod]
+public static void Initialize(AutoDI.IApplicationBuilder application)
+{
+    //This method provided by the StructureMap.AutoDI project in the Examples.
+    application.UseStructureMap(); 
+    application.ConfigureContinaer<Registry>(registry =>
+    {
+        Do any SM specific registration on the registry
+    });
+}
+```
