@@ -56,97 +56,76 @@ The following removes all types within the Exclude namespace.
 </AutoDI>
 ```
 
-# TODO
-
-* Behaviors
-* Map directives
-* Type directives
-
 ### Behaviors
-There are several built-in behaviors that the container may use when building up the list of types to register.
-Behaviors are always evaluated first, this allows the other, more detailed configurations below to override them.
-
-By default all behaviors on (Default).
-This means the following two configurations are equivalent.
+Default: [Behaviors.Default](https://github.com/Keboo/AutoDI/blob/master/AutoDI/Behaviors.cs#L13)
 ```XML
-<AutoDI />
-<AutoDI Behaviors="Default" />
+<AutoDI Behaviors="SingleInterfaceImplementation,IncludeClasses,IncludeBaseClasses,IncludeDependentAutoDIAssemblies" />
 ```
-
-If you specify the `behaviors` attribute, it will disable all behaviors except the ones you specify. In addition, multiple behaviors can be specified as a comma separated list:
-```XML
-<AutoDI Behaviors="SingleInterfaceImplementation,IncludeClasses" />
-```
+Having to declare every registration with regex would be incredibly time consuming. To support many of the common scenarios AutoDI has several built in behaviors. Often it is simplest to let the behaviors do most of the mapping, and then fine tune the results with the `<map />` or `<type />` nodes. You can specify any number of behaviors as a comma separated list.
 
 #### Behavior list
-
-* **Default** - All behaviors are turned on. This is the default setting.
-* **SingleInterfaceImplementation** - All classes that are the sole implementation of an interface are automatically registered with the interface as the key. 
+* **None** - All behaviors are turned off.
+* **Default** - All behaviors are turned on.
+* **SingleInterfaceImplementation** - All classes that are the sole implementation of an interface are automatically registered with the interface as the service type. 
 ```C#
 public interface IService { ... }
 public class Service : IService { ... }
 ```
 All dependencies of `IService` will be automatically resolved with a `Service` instance.
-* **IncludeClasses** - All classes are automatically registered with their own class type as the key. This allows for dependencies to be requested by their concrete type. Abstract classes are ignored.
-* **IncludeBaseClasses** - All classes are automatically registered with their base classes as keys as long as they are the sole derived classes, and the type is not abstract.
-* **IncludeDependentAutoDIAssemblies** - By default only the main assembly is scanned when selecting types to register. Enabling this behavior will also scan any referenced assembly that references AutoDI. This can be useful for shared class libraries.
+* **IncludeClasses** - All classes are automatically registered with their own class type as the service type. This allows for dependencies to be requested by their concrete type. Abstract classes are ignored.
+* **IncludeBaseClasses** - All classes are automatically registered with their base classes as the service types as long as they are the sole derived classes, and the class is not abstract.
+* **IncludeDependentAutoDIAssemblies** - By default only the main assembly is scanned when selecting types to register. Enabling this behavior will also scan any referenced assembly that references AutoDI. This can be useful for automatically picking up all of the assemblies that are also using AutoDI.
+
+### Auto Initialization
+Default: True
+```XML
+<AutoDI AutoInit="False" />
+```
+Be default AutoDI will attempt to location the assemblies entry point method (the main method) and inject a call to its initialize method there. You can disable this behavior by setting `AutoInit="False"`. 
+Disabling this behavior will require you to manually invoke `AutoDI.DI.Init(...)` to initialize the AutoDI framework.
+
+### DebugLogLevel
+Default: [DebugLogLevel.Default](https://github.com/Keboo/AutoDI/blob/master/AutoDI/DebugLogLevel.cs#L6)
+```XML
+<AutoDI DebugLogLevel="Verbose" />
+```
+In the Build section of the Output window you can see the registrations that AutoDI is generating along with some basic output. If you are running into issues or simply want to see more details you can adjust the logging. The valid values are None, Default, or Verbose.
+
+This setting does not affect any warnings or errors raised by AutoDI.
 
 
-### Modifying the container at run-time
-If run-time customisation is required you can directly manipulate the container's map.
-The simplest option is to declare a setup method like this:
+## Modifying the container at run-time
+For something things it may be necessary to configure the AutoDI framework at run-time. 
+To do this simply declare a method and decorate it with the `AutoDI.SetupMethodAttribute`.
 
 ```C#
-[AutoDI.Container.SetupMethod]
-public static void InitializeContainer(AutoDI.Container.ContainerMap map)
+[AutoDI.SetupMethod]
+public static void Initialize(AutoDI.IApplicationBuilder application)
 {
     //Any needed run-time configuration here
 }
 ```
 The setup method must meet the following criteria:
 - Must be static
-- Must be in the main module of the assembly
 - Must be public or internal
-- Must take in a `ContainerMap` as its only argument
+- Must take in a single `AutoDI.IApplicationBuilder` parameter
+- Must be in the main module of the assembly being processed by the Fody weaver.
 
-This method will be invoked when the container is created. This can occur before any of your code is run. If you need it to occur later manually injecting the container (see below).
+You can see examples of using the run-time configuration in some of the [example projects](https://github.com/Keboo/AutoDI/tree/master/Examples).
 
-_Note:_ Singletons will be instantiated _**after**_ the setup method. You can, however, still force them to be created by requesting them from the ContainerMap's `Get<T>()` method.
+### Registering services
+You can register additional services using the `IApplicationBuilder.ConfigureServices` method.
 
-Alternatively you can directly get a reference to the generated container's map by doing the following.
 ```C#
-AutoDI.ContainerMap map = AutoDI.AutoDIContainer.GetMap();
-```
-
-### Automatic resolution
-AutoDI.Container will automatically resolve dependencies of System.Lazy<T> and System.Func<T> provided that T has been registered. In these cases a new Lazy<T> or Func<T> instance is created that references the AutoDI.Container.Get<T>() method.
-
-Consider the following:
-```C#
-public interface IService { ... }
-public class Service : IService { ... }
-
-using AutoDI;
-
-public class Class
+[AutoDI.SetupMethod]
+public static void Initialize(AutoDI.IApplicationBuilder application)
 {
-    public Class([Dependency] IService service = null,
-                 [Dependency] Lazy<IService> lazyService = null,
-                 [Dependency] Func<IService> funcService = null)
-    { 
-        //All parameter are resolved.
-    }
+    application.ConfigureServices(services => services.AddAutoDILazySingleton<IService, Service>());
+    //you can also use the standard extension methods provided by the  Microsoft.Extensions.DependencyInjection.Abstractions assembly, but this will limit you to object lifetimes supported there.
 }
 ```
 
-### Manually injecting the container
-By default AutoDI.Container will attempt to find the entry method (ie. Main) and set itself as the AutoDI.DependencyResolver. 
-You can disable this behavior by adding the following:
-```XML
-<AutoDIInjectContainer="false" />
-```
-You will then need to manually inject the container at any point you choose like this:
-```C#
-AutoDI.AutoDIContainer.Inject();
-```
-Both of these methods optionally take in an [Assembly](https://msdn.microsoft.com/en-us/library/system.reflection.assembly.aspx) reference. This must be the assembly that contains the generated AutoDIContainer.
+### Container configuration
+AutoDI's container is exposed through the `AutoDI.IContainer` interface. Using the `IApplicationBuilder.Con
+
+### Third party container configuration
