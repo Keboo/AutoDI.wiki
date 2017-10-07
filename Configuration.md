@@ -44,7 +44,7 @@ AutoDI supports the following lifetimes:
 * LazySingleton (Default) - A singleton instance. The object is not created until the first time it is requested.
 * Singleton - A singleton instance. The object is created when AutoDI is instantiated.
 * Scoped - A unique lazy singleton instances is created in each service scope.
-* WeakSingleton - A single instance is created and returned. The container holds a weak reference to the instance and will return the same instance as long as it is alive; otherwise a new instance is created. _In version 3.0.0 this was named WeakTransient (#61)_
+* WeakSingleton - A single instance is created and returned. The container holds a weak reference to the instance and will return the same instance as long as it is alive; otherwise a new instance is created. _In version 3.0.0 this was named WeakTransient (Issue #61)_
 * Transient - A new instance is created for each request.
 * None - Used to un-register a type that may have been previously registered. 
 
