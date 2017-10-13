@@ -1,5 +1,5 @@
 There are two broad areas where you can configure AutoDI.
-1. At compile time using the FodyWeavers.xaml file
+1. At compile time using the FodyWeavers.xaml file. _Because changes to this file are not seem as code changes to the project a full rebuild of the project is required._
 2. At run time using the `[SetupMethodAttribute]`
 
 ## Compile time configuration
