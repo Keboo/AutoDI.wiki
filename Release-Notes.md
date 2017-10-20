@@ -1,3 +1,11 @@
+## 3.1.0
+- **Breaking Change**: Regex type maps in FodyWeavers.xml will need to be prefixed with `regex:` this allows for a more intuitive mapping method using simple (*) wildcards. Nested classes can be mapped using either '/' (Mono.Cecil way) or '+' (.NET way). [#59](https://github.com/Keboo/AutoDI/issues/59)
+- Object lifetimes can now be directly specified as part of the `<map>` [#59](https://github.com/Keboo/AutoDI/issues/59)
+- Added the ability to specify which constructor AutoDI will use when generating mapping. [#74](https://github.com/Keboo/AutoDI/issues/74)
+- Added event to the ContainerMap to allow custom handling when a service type is not found [#37](https://github.com/Keboo/AutoDI/issues/37)
+- Fixed issue with nested classes caused run-time exception. [#75](https://github.com/Keboo/AutoDI/issues/75)
+- [Full list](https://github.com/Keboo/AutoDI/milestone/5?closed=1)
+
 ## 3.0.0
 - Restructured to be built on top of Microsoft.Extensions.DependencyInjection.Abstractions. This also adds support for nested containers.
 
