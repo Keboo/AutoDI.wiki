@@ -106,6 +106,18 @@ In the Build section of the Output window you can see the registrations that Aut
 
 This setting does not affect any warnings or errors raised by AutoDI.
 
+### Constructor selection
+By default AutoDI will invoke the constructor with the most arguments. However, there may be cases where you need to explicitly specify which constructor to use. In these cases you can simply decorate the constructor with the `AutoDI.DiConstructorAttribute`.
+
+```C#
+public class MyClass
+{
+    public MyClass(string name, int id) { ... }
+
+    [AutoDI.DiConstructor]
+    public MyClass(IService service) { ...}
+}
+```
 
 ## Modifying the container at run-time
 For something things it may be necessary to configure the AutoDI framework at run-time. 
