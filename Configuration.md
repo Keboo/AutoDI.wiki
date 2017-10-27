@@ -25,11 +25,22 @@ AutoDI will always scan the assembly being processed by the Fody weaver (ie. the
 Default: _none_
 ```xml
 <AutoDI>
-  <Map From="Interfaces\.I(.*)" To="Services\.$1" Force="False" />
+  <Map From=".I*" To=".*" Lifetime="Singleton" />
+  <Map From="regex:Interfaces\.I(.*)" To="regex:Services\.$1" Force="False" />
 </AutoDI>
 ```
-If you need to configure a specific mapping between types you can specify it with a `<map />` node. The `From` attribute is processed as a regular expression and is used to find all types that match (using the type's full name). The `To` attribute the performs a regular expression replacement to find the desired target type. If this target type is found a registration is generated.
+If you need to configure a specific mapping between types you can specify it with a `<map />` node specifying the `From` and `To` types. Both of these attributes may contain a wildcard (*). In the first example `<Map From=".I*" To=".*" />` maps all types that start with an 'I' to their corresponding type without the 'I' prefix. A wildcard in the `To` attribute will be replaced with the matched wildcard value in the `From` attribute.
+
+The `From` and `To` attributes can also contain regular expressions to allow for more complex matching scenarios. For these prefix the value with "regex:" (as seen above). The pattern in the `To` attribute may contain regex groups that were matched in the `From` attribute. This allows for some more complex mappings to be declared.
+
+`Map` nodes may also specify a `Lifetime` attribute for all of the mappings that are generated from it. This lifetime may be overridden by `Type` nodes (see below for valid values). Mapping that do not have an explicit mapping will use `LazySingleton`.
+
 AutoDI will also verify that the target type (specified in the `To` attribute) can be cast to the service type (specified in the `From` attribute). If the service type is not in the target type's hierarchy it will ignore the mapping. You can disable this check by setting the `Force` attribute to true (default is false).
+
+When matching on nested types you may use either '/' or '+' to denote a nested class.
+`<Map From="Container+*" To="Container/*" />`
+
+_Note: In v3.0.0 all From and To attribute values were treated as regex (without the "regex:" prefix)_
 
 ### Object lifetime
 Default: _none_
@@ -66,14 +77,14 @@ Having to declare every registration with regex would be incredibly time consumi
 #### Behavior list
 * **None** - All behaviors are turned off.
 * **Default** - All behaviors are turned on.
-* **SingleInterfaceImplementation** - All classes that are the sole implementation of an interface are automatically registered with the interface as the service type. 
+* **SingleInterfaceImplementation** - All classes that are the sole implementation of an interface are automatically registered with the interface as the service type. Mappings created by this behavior have a default lifetime of `LazySingleton`.
 ```C#
 public interface IService { ... }
 public class Service : IService { ... }
 ```
 All dependencies of `IService` will be automatically resolved with a `Service` instance.
-* **IncludeClasses** - All classes are automatically registered with their own class type as the service type. This allows for dependencies to be requested by their concrete type. Abstract classes are ignored.
-* **IncludeBaseClasses** - All classes are automatically registered with their base classes as the service types as long as they are the sole derived classes, and the class is not abstract.
+* **IncludeClasses** - All classes are automatically registered with their own class type as the service type. This allows for dependencies to be requested by their concrete type. Abstract classes are ignored. Mappings created by this behavior have a default lifetime of `Transient`.
+* **IncludeBaseClasses** - All classes are automatically registered with their base classes as the service types as long as they are the sole derived classes, and the class is not abstract. Mappings created by this behavior have a default lifetime of `Transient`.
 * **IncludeDependentAutoDIAssemblies** - By default only the main assembly is scanned when selecting types to register. Enabling this behavior will also scan any referenced assembly that references AutoDI. This can be useful for automatically picking up all of the assemblies that are also using AutoDI.
 
 ### Auto Initialization
