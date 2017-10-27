@@ -162,6 +162,25 @@ public static void Initialize(AutoDI.IApplicationBuilder application)
 }
 ```
 
+The `IContainer` also has an event `TypeKeyNotFound`. If a service cannot be resolved this event is raised. You can use this event as a run-time means of logging missing dependencies or dynamic resolution of missing types.
+
+```C#
+[AutoDI.SetupMethod]
+public static void Initialize(AutoDI.IApplicationBuilder application)
+{
+    application.ConfigureContainer<AutoDI.IContainer>(container => {
+        container.TypeKeyNotFound += (_, e) => {
+            e.Instance = ResolveInstance(e.ServiceKey);
+        };
+    });
+}
+
+private static object ResolveInstance(Type serviceKey)
+{
+    //Return appropriate instance
+}
+```
+
 If you are using a different dependency injection framework you can make a similar call to interact directly with that framework's container. The following is an example using StructureMap as the backing dependency injection framework.
 ```C#
 [AutoDI.SetupMethod]
