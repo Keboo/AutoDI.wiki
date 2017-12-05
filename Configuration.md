@@ -70,7 +70,7 @@ The following removes all types within the Exclude namespace.
 ### Behaviors
 Default: [Behaviors.Default](https://github.com/Keboo/AutoDI/blob/master/AutoDI/Behaviors.cs#L13)
 ```XML
-<AutoDI Behaviors="SingleInterfaceImplementation,IncludeClasses,IncludeBaseClasses,IncludeDependentAutoDIAssemblies" />
+<AutoDI Behavior="SingleInterfaceImplementation,IncludeClasses,IncludeBaseClasses,IncludeDependentAutoDIAssemblies" />
 ```
 Having to declare every registration with regex would be incredibly time consuming. To support many of the common scenarios AutoDI has several built in behaviors. Often it is simplest to let the behaviors do most of the mapping, and then fine tune the results with the `<map />` or `<type />` nodes. You can specify any number of behaviors as a comma separated list.
 
