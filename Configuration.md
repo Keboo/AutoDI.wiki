@@ -1,6 +1,19 @@
-There are two broad areas where you can configure AutoDI.
-1. At compile time using the FodyWeavers.xaml file. _Because changes to this file are not seen as code changes to the project, a full rebuild of the project is required._
-2. At run time using the `[SetupMethodAttribute]`
+### Compile time configuration (FodyWeavers.xml)
+* [Generate Registrations](#generate-registrations)
+* [Included Assemblies](#included-assemblies)
+* [Custom Mapping](#custom-mapping)
+* [Object Lifetime](#object-lifetime)
+* [Behaviors](#behaviors)
+* [Auto Initialization](#auto-initialization)
+* [Debug Log Level](#debug-log-level)
+* [Constructor Selection](#constructor-selection)
+
+_Be sure to do a full rebuild of your project after modifying FodyWeavers.xml_
+
+### [Run time configuration](#modifying-the-container-at-run-time) (`[SetupMethodAttribute]`)
+* [Registering Services](#registering-services)
+* [Container Configuration](#container-configuration)
+
 
 ## Compile time configuration
 The following configurations are all specified within the AutoDI node in the FodyWeavers.xml file. All of the node names and attributes are case insensitive. These configurations are processed in order, so if there are rules that match the same type, the last one wins.
@@ -97,7 +110,7 @@ Disabling this behavior will require you to manually invoke `AutoDI.DI.Init(...)
 
 *For Xamarin.Android projects you will need to manually inject the container since the assemblies do not contain a single entry point.*
 
-### DebugLogLevel
+### Debug Log Level
 Default: [DebugLogLevel.Default](https://github.com/Keboo/AutoDI/blob/master/AutoDI/DebugLogLevel.cs#L6)
 ```XML
 <AutoDI DebugLogLevel="Verbose" />
