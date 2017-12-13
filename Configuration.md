@@ -6,6 +6,7 @@
 * [Behaviors](#behaviors)
 * [Auto Initialization](#auto-initialization)
 * [Debug Log Level](#debug-log-level)
+* [Debug Exceptions](#debug-exceptions)
 * [Constructor Selection](#constructor-selection)
 
 _Be sure to do a full rebuild of your project after modifying FodyWeavers.xml_
@@ -118,6 +119,14 @@ Default: [DebugLogLevel.Default](https://github.com/Keboo/AutoDI/blob/master/Aut
 In the Build section of the Output window you can see the registrations that AutoDI is generating along with some basic output. If you are running into issues or simply want to see more details you can adjust the logging. The valid values are None, Default, or Verbose.
 
 This setting does not affect any warnings or errors raised by AutoDI.
+
+### Debug Exceptions
+Default: False
+```XML
+<AutoDI DebugExceptions="True" />
+```
+Introduced in version 3.2.0. Allows for debugging thrown exceptions in the generated `<AutoDI>.AddServices`. The exceptions are caught, and wrapped into an AggregateException.
+
 
 ### Constructor selection
 By default AutoDI will invoke the constructor with the most arguments. However, there may be cases where you need to explicitly specify which constructor to use. In these cases you can simply decorate the constructor with the `AutoDI.DiConstructorAttribute`.
