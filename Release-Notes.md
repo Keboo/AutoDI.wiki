@@ -1,3 +1,9 @@
+## 3.2.0 - pre-release
+- Configuration errors in FodyWeavers.xml now produce compile errors [#99](https://github.com/Keboo/AutoDI/issues/99)
+- `IContainer` is now `IEnumerable<Map>` [#52](https://github.com/Keboo/AutoDI/issues/52)
+- Strong naming removed [#97](https://github.com/Keboo/AutoDI/issues/97)
+- Added settings flag for debugging exceptions in the generated `<AutoDI>.AddServices()` [#81](https://github.com/Keboo/AutoDI/issues/81)
+
 ## 3.1.0
 - **Breaking Change**: Regex type maps in FodyWeavers.xml will need to be prefixed with `regex:` this allows for a more intuitive mapping method using simple (*) wildcards. Nested classes can be mapped using either '/' (Mono.Cecil way) or '+' (.NET way). [#59](https://github.com/Keboo/AutoDI/issues/59)
 - Object lifetimes can now be directly specified as part of the `<map>` [#59](https://github.com/Keboo/AutoDI/issues/59)
