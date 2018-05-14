@@ -106,7 +106,7 @@ Default: True
 ```XML
 <AutoDI AutoInit="False" />
 ```
-Be default AutoDI will attempt to location the assemblies entry point method (the main method) and inject a call to its initialize method there. You can disable this behavior by setting `AutoInit="False"`. 
+Be default AutoDI will attempt to locate the assemblies entry point method (the main method) and inject a call to its initialize method there. You can disable this behavior by setting `AutoInit="False"`. 
 Disabling this behavior will require you to manually invoke `AutoDI.DI.Init(...)` to initialize the AutoDI framework.
 
 *For Xamarin.Android projects you will need to manually inject the container since the assemblies do not contain a single entry point.*
