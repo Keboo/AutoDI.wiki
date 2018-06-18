@@ -1,10 +1,9 @@
 ## 3.2.0
 - **Breaking Change** Updated to Fody 3.x and Microsoft.Extensions.DependencyInjection.Abstractions 2.0.0. This requires bumping the minimum netstandard version to 2.0. [#105](https://github.com/Keboo/AutoDI/issues/105)
-- **Breaking Change** Strong naming removed [#97]
+- **Breaking Change** Strong naming removed [#97](https://github.com/Keboo/AutoDI/issues/97)
 - The AutoDI container will automatically resolve any requested type, where all of the constructor parameters can be resolved. [#106](https://github.com/Keboo/AutoDI/issues/106)
 - Configuration errors in FodyWeavers.xml now produce compile errors [#99](https://github.com/Keboo/AutoDI/issues/99)
 - `IContainer` is now `IEnumerable<Map>` [#52](https://github.com/Keboo/AutoDI/issues/52)
-(https://github.com/Keboo/AutoDI/issues/97)
 - Added settings flag for debugging exceptions in the generated `<AutoDI>.AddServices()` [#81](https://github.com/Keboo/AutoDI/issues/81)
 - [Complete list here](https://github.com/Keboo/AutoDI/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A3.2.0)
 
