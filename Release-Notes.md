@@ -1,5 +1,5 @@
 ## 3.2.0
-- **Breaking Change** Updated to Fody 3.x and Microsoft.Extensions.DependencyInjection.Abstractions 2.0.0. This requires bumping the minimum netstandard version to 2.0. [#105](https://github.com/Keboo/AutoDI/issues/105)
+- **Breaking Change** Updated to Fody 3.x and Microsoft.Extensions.DependencyInjection.Abstractions 2.0.0. This requires bumping the minimum netstandard version to 2.0. This also improves netcore support. [#105](https://github.com/Keboo/AutoDI/issues/105)
 - **Breaking Change** Strong naming removed [#97](https://github.com/Keboo/AutoDI/issues/97)
 - The AutoDI container will automatically resolve any requested type, where all of the constructor parameters can be resolved. [#106](https://github.com/Keboo/AutoDI/issues/106)
 - Configuration errors in FodyWeavers.xml now produce compile errors [#99](https://github.com/Keboo/AutoDI/issues/99)
