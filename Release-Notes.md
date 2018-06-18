@@ -1,8 +1,12 @@
-## 3.2.0 - pre-release
+## 3.2.0
+- **Breaking Change** Updated to Fody 3.x and Microsoft.Extensions.DependencyInjection.Abstractions 2.0.0. This requires bumping the minimum netstandard version to 2.0. [#105](https://github.com/Keboo/AutoDI/issues/105)
+- **Breaking Change** Strong naming removed [#97]
+- The AutoDI container will automatically resolve any requested type, where all of the constructor parameters can be resolved. [#106](https://github.com/Keboo/AutoDI/issues/106)
 - Configuration errors in FodyWeavers.xml now produce compile errors [#99](https://github.com/Keboo/AutoDI/issues/99)
 - `IContainer` is now `IEnumerable<Map>` [#52](https://github.com/Keboo/AutoDI/issues/52)
-- Strong naming removed [#97](https://github.com/Keboo/AutoDI/issues/97)
+(https://github.com/Keboo/AutoDI/issues/97)
 - Added settings flag for debugging exceptions in the generated `<AutoDI>.AddServices()` [#81](https://github.com/Keboo/AutoDI/issues/81)
+- [Complete list here](https://github.com/Keboo/AutoDI/issues?utf8=%E2%9C%93&q=is%3Aissue+milestone%3A3.2.0)
 
 ## 3.1.0
 - **Breaking Change**: Regex type maps in FodyWeavers.xml will need to be prefixed with `regex:` this allows for a more intuitive mapping method using simple (*) wildcards. Nested classes can be mapped using either '/' (Mono.Cecil way) or '+' (.NET way). [#59](https://github.com/Keboo/AutoDI/issues/59)
