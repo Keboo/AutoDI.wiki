@@ -8,6 +8,7 @@
 * [Debug Log Level](#debug-log-level)
 * [Debug Exceptions](#debug-exceptions)
 * [Constructor Selection](#constructor-selection)
+* [Property Injection](#property-injection)
 
 _Be sure to do a full rebuild of your project after modifying FodyWeavers.xml_
 
@@ -140,6 +141,14 @@ public class MyClass
     public MyClass(IService service) { ...}
 }
 ```
+
+### Property Injection
+AutoDI can also provide property injection for dependencies. For a property to be resolved it must meet the following criteria.
+- Decorated with `[AutoDI.DependencyAttribute]` 
+- Must have a setter or be an auto-property
+
+The property values are set inside of the constructor (just like constructor parameters). This allows the properties to have any protection level, from public to private. Properties that only specify a getter method with a body are ignored.
+
 
 ## Modifying the container at run-time
 For something things it may be necessary to configure the AutoDI framework at run-time. 
