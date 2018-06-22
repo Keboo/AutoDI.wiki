@@ -1,6 +1,7 @@
 ## 3.3.0 - preview
 - Added dependency injection to all methods, not just constructors. [#109](https://github.com/Keboo/AutoDI/issues/109)
 - Added Microsoft.SourceLink.GitHub [#114](https://github.com/Keboo/AutoDI/issues/114)
+- [Complete list here](https://github.com/Keboo/AutoDI/milestone/7?closed=1)
 
 ## 3.2.0
 - **Breaking Change** Updated to Fody 3.x and Microsoft.Extensions.DependencyInjection.Abstractions 2.0.0. This requires bumping the minimum netstandard version to 2.0. This also improves netcore support. [#105](https://github.com/Keboo/AutoDI/issues/105)
