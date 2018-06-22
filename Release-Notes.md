@@ -1,4 +1,4 @@
-## 3.3.0
+## 3.3.0 - preview
 - Added dependency injection to all methods, not just constructors. [#109](https://github.com/Keboo/AutoDI/issues/109)
 - Added Microsoft.SourceLink.GitHub [#114](https://github.com/Keboo/AutoDI/issues/114)
 
