@@ -44,7 +44,7 @@ Default: _none_
   <Map From="regex:Interfaces\.I(.*)" To="regex:Services\.$1" Force="False" />
 </AutoDI>
 ```
-If you need to configure a specific mapping between types you can specify it with a `<map />` node specifying the `From` and `To` types. Both of these attributes may contain a wildcard (*). In the first example `<Map From=".I*" To=".*" />` maps all types that start with an 'I' to their corresponding type without the 'I' prefix. A wildcard in the `To` attribute will be replaced with the matched wildcard value in the `From` attribute.
+If you need to configure a specific mapping between types you can specify it with a `<map />` node specifying the `From` and `To` types. Both of these attributes may contain a wildcard (*). In the first example `<Map From=".I*" To=".*" />` maps all types that start with an 'I' to their corresponding type without the 'I' prefix. Note that the `.` in this example are being used to match a namespace delimiter and are not regular expressions. A wildcard in the `To` attribute will be replaced with the matched wildcard value in the `From` attribute.
 
 The `From` and `To` attributes can also contain regular expressions to allow for more complex matching scenarios. For these prefix the value with "regex:" (as seen above). The pattern in the `To` attribute may contain regex groups that were matched in the `From` attribute. This allows for some more complex mappings to be declared.
 
