@@ -1,4 +1,5 @@
 ## 3.3.0 - preview
+- Added support for generating debug code. This allows debugging the resolution of dependency parameters. [#116](https://github.com/Keboo/AutoDI/issues/116)
 - Added dependency injection to all methods, not just constructors. [#109](https://github.com/Keboo/AutoDI/issues/109)
 - Added Microsoft.SourceLink.GitHub [#114](https://github.com/Keboo/AutoDI/issues/114)
 - Updated to Fody 3.1.x. Added an explicit dependency on [FodyHelpers](https://www.nuget.org/packages/FodyHelpers/) to AutoDI.Fody.
