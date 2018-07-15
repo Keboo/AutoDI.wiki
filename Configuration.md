@@ -1,4 +1,5 @@
 ### Compile time configuration (FodyWeavers.xml)
+* [Generate Debuggable Code](#generate-debuggable-code)
 * [Generate Registrations](#generate-registrations)
 * [Included Assemblies](#included-assemblies)
 * [Custom Mapping](#custom-mapping)
@@ -20,10 +21,25 @@ _Be sure to do a full rebuild of your project after modifying FodyWeavers.xml_
 ## Compile time configuration
 The following configurations are all specified within the AutoDI node in the FodyWeavers.xml file. All of the node names and attributes are case insensitive. These configurations are processed in order, so if there are rules that match the same type, the last one wins.
 
+### Generate Debuggable Code (v3.3.0+)
+Default: None
+```xml
+<AutoDI DebugCodeGeneration="CSharp"/>
+```
+Valid values: `None`, `CSharp`
+```C#
+[assembly:AutoDI.Settings(DebugCodeGeneration = CodeLanguage.CSharp)]
+```
+AutoDI can generate debuggable code to allow you to see the dependency parameters get resolved. This feature is off by default. The code that it generates should be considered reference code. This code _**was not compiled**_ to produce the final output, rather it is a reflection of the IL that was generated in the final output.
+
+
 ### Generate Registrations
 Default: True
 ```xml
 <AutoDI GenerateRegistrations="false" />
+```
+```C#
+[assembly:AutoDI.Settings(GenerateRegistrations = false)]
 ```
 When this is true, AutoDI will construct a mapping of all types and build up all of the dependency registrations. These registrations are added at run time when AutoDI is initialized.
 
@@ -87,6 +103,9 @@ Default: [Behaviors.Default](https://github.com/Keboo/AutoDI/blob/master/AutoDI/
 ```XML
 <AutoDI Behavior="SingleInterfaceImplementation,IncludeClasses,IncludeBaseClasses,IncludeDependentAutoDIAssemblies" />
 ```
+```C#
+[assembly:AutoDI.Settings(Behavior = Behaviors.SingleInterfaceImplementation | Behaviors.IncludeClasses)]
+```
 Having to declare every registration with regex would be incredibly time consuming. To support many of the common scenarios AutoDI has several built in behaviors. Often it is simplest to let the behaviors do most of the mapping, and then fine tune the results with the `<map />` or `<type />` nodes. You can specify any number of behaviors as a comma separated list.
 
 #### Behavior list
@@ -107,6 +126,9 @@ Default: True
 ```XML
 <AutoDI AutoInit="False" />
 ```
+```C#
+[assembly:AutoDI.Settings(AutoInit = false)]
+```
 Be default AutoDI will attempt to locate the assemblies entry point method (the main method) and inject a call to its initialize method there. You can disable this behavior by setting `AutoInit="False"`. 
 Disabling this behavior will require you to manually invoke `AutoDI.DI.Init(...)` to initialize the AutoDI framework.
 
@@ -116,6 +138,9 @@ Disabling this behavior will require you to manually invoke `AutoDI.DI.Init(...)
 Default: [DebugLogLevel.Default](https://github.com/Keboo/AutoDI/blob/master/AutoDI/DebugLogLevel.cs#L6)
 ```XML
 <AutoDI DebugLogLevel="Verbose" />
+```
+```C#
+[assembly:AutoDI.Settings(DebugLogLevel = DebugLogLevel.Verbose)]
 ```
 In the Build section of the Output window you can see the registrations that AutoDI is generating along with some basic output. If you are running into issues or simply want to see more details you can adjust the logging. The valid values are None, Default, or Verbose.
 
