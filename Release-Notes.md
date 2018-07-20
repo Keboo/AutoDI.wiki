@@ -3,6 +3,7 @@
 - Added dependency injection to all methods, not just constructors. [#109](https://github.com/Keboo/AutoDI/issues/109)
 - Added Microsoft.SourceLink.GitHub [#114](https://github.com/Keboo/AutoDI/issues/114)
 - Updated to Fody 3.1.x. Added an explicit dependency on [FodyHelpers](https://www.nuget.org/packages/FodyHelpers/) to AutoDI.Fody.
+- AutoDI will now automatically resolve array and `IEnumerable` parameters [#127](https://github.com/Keboo/AutoDI/issues/127)
 - [Complete list here](https://github.com/Keboo/AutoDI/milestone/7?closed=1)
 
 ## 3.2.0
