@@ -16,3 +16,5 @@ public static void SetupDI(IApplicationBuilder builder)
             .AddSingleton<IServiceProviderFactory<IServiceCollection>, DefaultServiceProviderFactory>());
 }
 ```
+
+This example uses DefaultServiceProviderFactory, the Microsoft.Extensions.DependencyInjection implementation, but you can use any popular library that provides an implementation of `IServiceProviderFactory<IServiceCollection>`. For other DI containers you will need to create a new implementation.
