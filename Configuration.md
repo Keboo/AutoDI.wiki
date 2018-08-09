@@ -1,5 +1,5 @@
 ### Compile time configuration (FodyWeavers.xml)
-* [Generate Debuggable Code](#generate-debuggable-code)
+* [Generate Debuggable Code](#generate-debuggable-code-v330)
 * [Generate Registrations](#generate-registrations)
 * [Included Assemblies](#included-assemblies)
 * [Custom Mapping](#custom-mapping)
@@ -30,7 +30,7 @@ Valid values: `None`, `CSharp`
 ```C#
 [assembly:AutoDI.Settings(DebugCodeGeneration = CodeLanguage.CSharp)]
 ```
-AutoDI can generate debuggable code to allow you to see the dependency parameters get resolved. This feature is off by default. The code that it generates should be considered reference code. This code _**was not compiled**_ to produce the final output, rather it is a reflection of the IL that was generated in the final output.
+AutoDI can generate debuggable code to allow you to see the dependency parameters get resolved. This feature is off by default. It will also generate reference code for the initialization code. The code that it generates should be considered reference code. This code _**was not compiled**_ to produce the final output, rather it is a reflection of the IL that was generated in the final output.
 
 
 ### Generate Registrations
