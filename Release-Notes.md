@@ -1,4 +1,4 @@
-## 3.3.0 - preview
+## 3.3.0
 - Added support for generating debug code. This allows debugging the resolution of dependency parameters and generated AutoDI service resolution code. [#116](https://github.com/Keboo/AutoDI/issues/116) and [#103](https://github.com/Keboo/AutoDI/issues/103)
 - Added dependency injection to all methods, not just constructors. [#109](https://github.com/Keboo/AutoDI/issues/109)
 - Added Microsoft.SourceLink.GitHub [#114](https://github.com/Keboo/AutoDI/issues/114)
