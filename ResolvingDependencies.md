@@ -1,5 +1,6 @@
 ## Resolving Dependencies
 There are several ways to resolve dependencies using AutoDI.
+
 - [Resolving Dependencies](#resolving-dependencies)
     - [Method Dependency Injection](#method-dependency-injection)
     - [Property Injection](#property-injection)
