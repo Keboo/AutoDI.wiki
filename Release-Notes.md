@@ -1,3 +1,6 @@
+## 4.0.0
+- **Breaking Change** Removed Fody. The `AutoDI.Fody` package has been depricated in favor of the `AutoDI.Build` package. See full details [here](FAQ).
+
 ## 3.2.0
 - **Breaking Change** Updated to Fody 3.x and Microsoft.Extensions.DependencyInjection.Abstractions 2.0.0. This requires bumping the minimum netstandard version to 2.0. [#105](https://github.com/Keboo/AutoDI/issues/105)
 - **Breaking Change** Strong naming removed [#97](https://github.com/Keboo/AutoDI/issues/97)

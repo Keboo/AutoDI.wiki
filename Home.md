@@ -12,4 +12,8 @@ Welcome to AutoDI.
 
 [Debugging Issues](Debugging-issues) - Common problems and debugging advice.
 
+[FAQ](FAQ) - Common questions and issues.
+
 _Please note that this documentation is typically updated to reflect the latest code (not necessarily the latest stable release). Where reasonable I have attempted to call out exactly which versions apply to each feature. Please check which version of the library you are using before filing a bug._
+
+
