@@ -1,8 +1,19 @@
 ## 4.0.0
 - **Breaking Change** Removed Fody. The `AutoDI.Fody` package has been depricated in favor of the `AutoDI.Build` package. See full details [here](FAQ).
 
+## 3.3.1
+- Updated to Fody 3.2.x
+
+## 3.3.0
+- Added support for generating debug code. This allows debugging the resolution of dependency parameters and generated AutoDI service resolution code. [#116](https://github.com/Keboo/AutoDI/issues/116) and [#103](https://github.com/Keboo/AutoDI/issues/103)
+- Added dependency injection to all methods, not just constructors. [#109](https://github.com/Keboo/AutoDI/issues/109)
+- Added Microsoft.SourceLink.GitHub [#114](https://github.com/Keboo/AutoDI/issues/114)
+- Updated to Fody 3.1.x. Added an explicit dependency on [FodyHelpers](https://www.nuget.org/packages/FodyHelpers/) to AutoDI.Fody.
+- AutoDI will now automatically resolve array and `IEnumerable` parameters [#127](https://github.com/Keboo/AutoDI/issues/127)
+- [Complete list here](https://github.com/Keboo/AutoDI/milestone/7?closed=1)
+
 ## 3.2.0
-- **Breaking Change** Updated to Fody 3.x and Microsoft.Extensions.DependencyInjection.Abstractions 2.0.0. This requires bumping the minimum netstandard version to 2.0. [#105](https://github.com/Keboo/AutoDI/issues/105)
+- **Breaking Change** Updated to Fody 3.x and Microsoft.Extensions.DependencyInjection.Abstractions 2.0.0. This requires bumping the minimum netstandard version to 2.0. This also improves netcore support. [#105](https://github.com/Keboo/AutoDI/issues/105)
 - **Breaking Change** Strong naming removed [#97](https://github.com/Keboo/AutoDI/issues/97)
 - The AutoDI container will automatically resolve any requested type, where all of the constructor parameters can be resolved. [#106](https://github.com/Keboo/AutoDI/issues/106)
 - Configuration errors in FodyWeavers.xml now produce compile errors [#99](https://github.com/Keboo/AutoDI/issues/99)

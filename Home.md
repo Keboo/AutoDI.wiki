@@ -8,6 +8,8 @@ Welcome to AutoDI.
 
 [Configuration](Configuration) - All of the available configuration to customize behavior.
 
+[Resolving Dependencies ](ResolvingDependencies) - Examples of the various way to resolved dependencies with AutoDI.
+
 [Release Notes](Release-Notes) - For the latest updates and features.
 
 [Debugging Issues](Debugging-issues) - Common problems and debugging advice.
