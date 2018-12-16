@@ -1,5 +1,5 @@
 ## 4.0.0
-- **Breaking Change** Removed Fody. The `AutoDI.Fody` package has been depricated in favor of the `AutoDI.Build` package. See full details [here](FAQ).
+- **Breaking Change** Removed Fody. The `AutoDI.Fody` package has been depricated in favor of the `AutoDI.Build` package. See full details [here](FAQ#how-do-i-migrate-from-3x-to-4x).
 
 ## 3.3.1
 - Updated to Fody 3.2.x
