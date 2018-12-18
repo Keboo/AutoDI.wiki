@@ -1,5 +1,5 @@
 ## 4.0.0
-- **Breaking Change** Removed Fody. The `AutoDI.Fody` package has been depricated in favor of the `AutoDI.Build` package. See full details [here](FAQ#how-do-i-migrate-from-3x-to-4x).
+- **Breaking Change** Removed Fody. The `AutoDI.Fody` package has been deprecated in favor of the `AutoDI.Build` package. See full details [here](FAQ#how-do-i-migrate-from-3x-to-4x).
 - **Breaking Change** Attemply level `[SettingsAttribute]` are only loaded from the current assembly. Attributes in referenced assemblies are no longer considered when parsing settings.
 - AutoDI.Generator initial release. This package is a C# code generation replacement for AutoDI.Build. It only handles generating code for the DI registration, not resolving dependencies marked with the `[DepenencyAttribute]`
 
