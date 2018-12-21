@@ -1,4 +1,4 @@
-### Compile time configuration (FodyWeavers.xml)
+## [Compile time configuration](#compile-time-configuration) (assembly attributes)
 * [Generate Debuggable Code](#generate-debuggable-code-v330)
 * [Generate Registrations](#generate-registrations)
 * [Included Assemblies](#included-assemblies)
@@ -11,33 +11,26 @@
 * [Constructor Selection](#constructor-selection)
 * [Property Injection](#property-injection)
 
-_Be sure to do a full rebuild of your project after modifying FodyWeavers.xml_
+For AutoDI 3.x configuration see [legacy configuration](configuration-legacy)
 
-### [Run time configuration](#modifying-the-container-at-run-time) (`[SetupMethodAttribute]`)
+## [Run time configuration](#modifying-the-container-at-run-time) (`[SetupMethodAttribute]`)
 * [Registering Services](#registering-services)
 * [Container Configuration](#container-configuration)
 
 
 ## Compile time configuration
-The following configurations are all specified within the AutoDI node in the FodyWeavers.xml file. All of the node names and attributes are case insensitive. These configurations are processed in order, so if there are rules that match the same type, the last one wins.
+The following configurations are all specified with [assembly attributes](https://docs.microsoft.com/en-us/dotnet/framework/app-domains/set-assembly-attributes). These configurations are processed in order, so if there are rules that match the same type, the last one wins.
 
 ### Generate Debuggable Code (v3.3.0+)
 Default: None
-```xml
-<AutoDI DebugCodeGeneration="CSharp"/>
-```
-Valid values: `None`, `CSharp`
 ```C#
-[assembly:AutoDI.Settings(DebugCodeGeneration = CodeLanguage.CSharp)]
+[assembly:AutoDI.Settings(DebugCodeGeneration = AutoDI.CodeLanguage.CSharp)]
 ```
-AutoDI can generate debuggable code to allow you to see the dependency parameters get resolved. This feature is off by default. It will also generate reference code for the initialization code. The code that it generates should be considered reference code. This code _**was not compiled**_ to produce the final output, rather it is a reflection of the IL that was generated in the final output.
+AutoDI can generate debuggable code to allow you to see the dependency parameters get resolved. This feature is off by default. It will also generate reference code for the initialization code. The code that it generates should be considered reference code. This code _**was not compiled**_ to produce the final output, rather it is a reflection of the IL that was generated.
 
 
 ### Generate Registrations
 Default: True
-```xml
-<AutoDI GenerateRegistrations="false" />
-```
 ```C#
 [assembly:AutoDI.Settings(GenerateRegistrations = false)]
 ```
@@ -45,42 +38,34 @@ When this is true, AutoDI will construct a mapping of all types and build up all
 
 ### Included assemblies
 Default: _none_
-```xml
-<AutoDI>
-  <Assembly Name="MyCompany.*" />
-</AutoDI>
+```C#
+[assembly:AutoDI.IncludeAssembly("MyCompany.*")]
 ```
-AutoDI will always scan the assembly being processed by the Fody weaver (ie. the assembly with the AutoDI.Fody nuget package installed) when building up the list of types to register. If there are additional dependent assemblies that AutoDI should also include you can specify them with an `<assembly />` node inside of the AutoDI node. The `Name` attribute is a regular expression that is used to match on the assembly's full name.
+AutoDI will always scan the assembly being processed (ie. the assembly with the AutoDI.Build NuGet package installed) when building up the list of types to register. If there are additional dependent assemblies that AutoDI should also include you can specify them with an `IncludeAssembly` assembly attribute. The constructor parameter (`assemblyPattern`)  follows the same matching rules at the Map (below) to match the assembly's full name.
 
 ### Custom mapping
 Default: _none_
-```xml
-<AutoDI>
-  <Map From=".I*" To=".*" Lifetime="Singleton" />
-  <Map From="regex:Interfaces\.I(.*)" To="regex:Services\.$1" Force="False" />
-</AutoDI>
+```C#
+[assembly:AutoDI.Map(".I*", ".*", Lifetime.Singleton)]
+[assembly:AutoDI.Map(@"regex:Interfaces\.I(.*)", @"regex:Services\.$1", Force = false)]
 ```
-If you need to configure a specific mapping between types you can specify it with a `<map />` node specifying the `From` and `To` types. Both of these attributes may contain a wildcard (*). In the first example `<Map From=".I*" To=".*" />` maps all types that start with an 'I' to their corresponding type without the 'I' prefix. Note that the `.` in this example are being used to match a namespace delimiter and are not regular expressions. A wildcard in the `To` attribute will be replaced with the matched wildcard value in the `From` attribute.
+If you need to configure a specific mapping between types you can specify it with an `[AutoDI.MapAttribute]` specifying the `SourceTypePattern` and `TargetTypePattern`. Both of these may contain a wildcard (*). In the first example `[assembly:AutoDI.Map(".I*", ".*", Lifetime.Singleton)]` maps all types that start with an 'I' to their corresponding type without the 'I' prefix. Note that the `.` in this example are being used to match a namespace delimiter and are not regular expressions. A wildcard in the `TargetTypePattern` will be replaced with the matched wildcard value in the `SourceTypePattern` attribute.
 
-The `From` and `To` attributes can also contain regular expressions to allow for more complex matching scenarios. For these prefix the value with "regex:" (as seen above). The pattern in the `To` attribute may contain regex groups that were matched in the `From` attribute. This allows for some more complex mappings to be declared.
+The `SourceTypePattern` and `TargetTypePattern` can also contain regular expressions to allow for more complex matching scenarios. For these, prefix the value with "regex:" (as seen above). The pattern in the `TargetTypePattern` attribute may contain regex groups that were matched in the `SourceTypePattern` attribute. This allows for some more complex mappings to be declared.
 
-`Map` nodes may also specify a `Lifetime` attribute for all of the mappings that are generated from it. This lifetime may be overridden by `Type` nodes (see below for valid values). Mapping that do not have an explicit mapping will use `LazySingleton`.
+Maps may also specify a `Lifetime` to use for all of the mappings that are generated from it. This lifetime may be overridden by subsequent maps. Mapping that do not have an explicit lifetime will use `LazySingleton`.
 
-AutoDI will also verify that the target type (specified in the `To` attribute) can be cast to the service type (specified in the `From` attribute). If the service type is not in the target type's hierarchy it will ignore the mapping. You can disable this check by setting the `Force` attribute to true (default is false).
+AutoDI will also verify that the target type (specified in the `TargetTypePattern` attribute) can be cast to the service type (specified in the `SourceTypePattern` attribute). If the service type is not in the target type's hierarchy it will ignore the mapping. You can disable this check by setting the `Force` property to true (default is false).
 
 When matching on nested types you may use either '/' or '+' to denote a nested class.
-`<Map From="Container+*" To="Container/*" />`
-
-_Note: In v3.0.0 all From and To attribute values were treated as regex (without the "regex:" prefix)_
+`[assembly:AutoDI.Map("Container+*", "Container/*")]`
 
 ### Object lifetime
 Default: _none_
-```xml
-<AutoDI>
-  <Type Name="Namespace\..+Service" Lifetime="Transient" />
-</AutoDI>
+```C#
+[assembly:AutoDI.Map(@"regex:Namespace\..+Service", Lifetime.Transient)]
 ```
-Unless otherwise specified, the generated registrations by AutoDI have a lifetime of LazySingleton (see below). You can change the lifetime used for generated registration with a `<type />` node. The `Name` attribute is processed as a regular expression. All generated registrations whose target type's full name matches this pattern will use the specified lifetime.
+Unless otherwise specified, the generated registrations by AutoDI have a lifetime of LazySingleton (see below). You can change the lifetime used for generated registration with the `MapAttribute`. The `TargetTypePattern` is processed using the same matching rules as above. All generated registrations whose target type's full name matches this pattern will use the specified lifetime.
 
 AutoDI supports the following lifetimes:
 * LazySingleton (Default) - A singleton instance. The object is not created until the first time it is requested.
@@ -92,21 +77,16 @@ AutoDI supports the following lifetimes:
 
 You can also remove types that were previously mapped by simply setting the `Lifetime` attribute to None.
 The following removes all types within the Exclude namespace.
-```XML
-<AutoDI>
-  <type name="Exclude\..*" lifetime="None" />
-</AutoDI>
+```C#
+[assembly:AutoDI.Map("Exclude.*", Lifetime.None)]
 ```
 
 ### Behaviors
-Default: [Behaviors.Default](https://github.com/Keboo/AutoDI/blob/master/AutoDI/Behaviors.cs#L13)
-```XML
-<AutoDI Behavior="SingleInterfaceImplementation,IncludeClasses,IncludeBaseClasses,IncludeDependentAutoDIAssemblies" />
-```
+Default: [Behaviors.Default](https://github.com/Keboo/AutoDI/blob/master/AutoDI/Behaviors.cs)
 ```C#
-[assembly:AutoDI.Settings(Behavior = Behaviors.SingleInterfaceImplementation | Behaviors.IncludeClasses)]
+[assembly:AutoDI.Settings(Behavior = AutoDI.Behaviors.SingleInterfaceImplementation | AutoDI.Behaviors.IncludeDependentAutoDIAssemblies)]
 ```
-Having to declare every registration with regex would be incredibly time consuming. To support many of the common scenarios AutoDI has several built in behaviors. Often it is simplest to let the behaviors do most of the mapping, and then fine tune the results with the `<map />` or `<type />` nodes. You can specify any number of behaviors as a comma separated list.
+Having to declare every registration would be incredibly time consuming. To support many of the common scenarios AutoDI has several built in behaviors. Often it is simplest to let the behaviors do most of the mapping, and then fine tune the results with the `MapAttribute`. 
 
 #### Behavior list
 * **None** - All behaviors are turned off.
@@ -123,9 +103,6 @@ All dependencies of `IService` will be automatically resolved with a `Service` i
 
 ### Auto Initialization
 Default: True
-```XML
-<AutoDI AutoInit="False" />
-```
 ```C#
 [assembly:AutoDI.Settings(AutoInit = false)]
 ```
@@ -135,10 +112,7 @@ Disabling this behavior will require you to manually invoke `AutoDI.DI.Init(...)
 *For Xamarin.Android projects you will need to manually inject the container since the assemblies do not contain a single entry point.*
 
 ### Debug Log Level
-Default: [DebugLogLevel.Default](https://github.com/Keboo/AutoDI/blob/master/AutoDI/DebugLogLevel.cs#L6)
-```XML
-<AutoDI DebugLogLevel="Verbose" />
-```
+Default: [DebugLogLevel.Default](https://github.com/Keboo/AutoDI/blob/master/AutoDI/DebugLogLevel.cs)
 ```C#
 [assembly:AutoDI.Settings(DebugLogLevel = DebugLogLevel.Verbose)]
 ```
@@ -148,14 +122,14 @@ This setting does not affect any warnings or errors raised by AutoDI.
 
 ### Debug Exceptions
 Default: False
-```XML
-<AutoDI DebugExceptions="True" />
+```C#
+[assembly:AutoDI.Settings(DebugExceptions = true)]
 ```
-Introduced in version 3.2.0. Allows for debugging thrown exceptions in the generated `<AutoDI>.AddServices`. The exceptions are caught, and wrapped into an AggregateException.
+Allows for debugging thrown exceptions in the generated `<AutoDI>.AddServices` method. The exceptions are caught, and wrapped into an AggregateException.
 
 
 ### Constructor selection
-By default AutoDI will invoke the constructor with the most arguments. However, there may be cases where you need to explicitly specify which constructor to use. In these cases you can simply decorate the constructor with the `AutoDI.DiConstructorAttribute`.
+By default AutoDI will invoke the constructor with the most arguments. However, there may be cases where you want to explicitly specify which constructor to use. In these cases you can simply decorate the constructor with the `AutoDI.DiConstructorAttribute`.
 
 ```C#
 public class MyClass
@@ -168,7 +142,7 @@ public class MyClass
 ```
 
 ### Property Injection
-AutoDI can also provide property injection for dependencies. For a property to be resolved it must meet the following criteria.
+AutoDI can also inject dependencies into properties. For a property to be resolved it must meet the following criteria.
 - Decorated with `[AutoDI.DependencyAttribute]` 
 - Must have a setter or be an auto-property
 
