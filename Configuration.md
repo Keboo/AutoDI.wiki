@@ -164,7 +164,7 @@ The setup method must meet the following criteria:
 - Must be static
 - Must be public or internal
 - Must take in a single `AutoDI.IApplicationBuilder` parameter
-- Must be in the main module of the assembly being processed by the Fody weaver.
+- Must be in the main module of the assembly being processed.
 
 You can see examples of using the run-time configuration in some of the [example projects](https://github.com/Keboo/AutoDI/tree/master/Examples).
 
