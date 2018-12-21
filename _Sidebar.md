@@ -7,4 +7,5 @@
 [Examples](Examples)<br/>
 [Debugging](Debugging-issues)<br/>
 [Release Notes](Release-Notes)<br/>
+[FAQ](FAQ)<br/>
     

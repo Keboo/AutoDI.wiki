@@ -37,7 +37,7 @@ public class MyExampleClass
 ```
 
 ### Property Injection
-Property injection requires properties to be decorated with `[AutoDI.DependencyAttribute]`. The property must be an [auto-implemented property](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/auto-implemented-properties) or have a setter. Because properties are resolved when the instance constructor is called, the setter can be primave. The property can also be a [getter-only auto-property](https://github.com/dotnet/roslyn/wiki/New-Language-Features-in-C%23-6#getter-only-auto-properties)
+Property injection requires properties to be decorated with `[AutoDI.DependencyAttribute]`. The property must be an [auto-implemented property](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/auto-implemented-properties) (also supports read-only auto properties) or have a setter. Because properties are resolved when the instance constructor is called, the setter can be primave. The property can also be a [getter-only auto-property](https://github.com/dotnet/roslyn/wiki/New-Language-Features-in-C%23-6#getter-only-auto-properties)
 
 ```C#
 using AutoDI;
