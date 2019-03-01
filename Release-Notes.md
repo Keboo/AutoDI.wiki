@@ -1,3 +1,7 @@
+## 4.0.1
+- Fixed warning when referenced assembly path was URL encoded.
+- Fixed issue with generated C# sequence points using relative paths. [#150](https://github.com/Keboo/AutoDI/issues/150)
+
 ## 4.0.0
 - **Breaking Change** Removed Fody. The `AutoDI.Fody` package has been deprecated in favor of the `AutoDI.Build` package. See full details [here](FAQ#how-do-i-migrate-from-3x-to-4x).
 - **Breaking Change** Attemply level `[SettingsAttribute]` are only loaded from the current assembly. Attributes in referenced assemblies are no longer considered when parsing settings.
