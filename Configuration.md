@@ -5,7 +5,7 @@
 * [Custom Mapping](#custom-mapping)
 * [Object Lifetime](#object-lifetime)
 * [Behaviors](#behaviors)
-* [Auto Initialization](#auto-initialization)
+* [Initialization Mode](#initialization-mode)
 * [Debug Log Level](#debug-log-level)
 * [Debug Exceptions](#debug-exceptions)
 * [Constructor Selection](#constructor-selection)
@@ -101,13 +101,15 @@ All dependencies of `IService` will be automatically resolved with a `Service` i
 * **IncludeBaseClasses** - All classes are automatically registered with their base classes as the service types as long as they are the sole derived classes, and the class is not abstract. Mappings created by this behavior have a default lifetime of `Transient`.
 * **IncludeDependentAutoDIAssemblies** - By default only the main assembly is scanned when selecting types to register. Enabling this behavior will also scan any referenced assembly that references AutoDI. This can be useful for automatically picking up all of the assemblies that are also using AutoDI.
 
-### Auto Initialization
-Default: True
+### Initialization Mode
+Default: [InitMode.EntryPoint](https://github.com/Keboo/AutoDI/blob/master/AutoDI/InitMode.cs)
 ```C#
-[assembly:AutoDI.Settings(AutoInit = false)]
+[assembly:AutoDI.Settings(InitMode = InitMode.EntryPoint)]
 ```
-Be default AutoDI will attempt to locate the assemblies entry point method (the main method) and inject a call to its initialize method there. You can disable this behavior by setting `AutoInit="False"`. 
+Be default AutoDI will attempt to locate the assemblies entry point method (the main method) and inject a call to its initialize method there. You can disable this behavior by setting `InitMode=InitMode.None`. 
 Disabling this behavior will require you to manually invoke `AutoDI.DI.Init(...)` to initialize the AutoDI framework.
+
+When producing libraries you expect to be consumed by others, it is recommended to use the module load initialization option (`InitMode=InitMode.ModuleLoad`) so the consumer doesn't need to worry about manually initializing the AutoDI framework. AutoDI will detect the assembly's main module and inject the initialize method call in the module's static constructor.
 
 *For Xamarin.Android projects you will need to manually inject the container since the assemblies do not contain a single entry point.*
 
